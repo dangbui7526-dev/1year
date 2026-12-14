@@ -2,270 +2,2751 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phiếu Khảo Sát Nhanh - Ngọc Phú</title>
-    <!-- Font Inter hiện đại, dễ đọc trên mọi thiết bị -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Our Love Level Up - Phương Anh & Ngọc Phú</title>
+    <!-- Font Pixel hỗ trợ tiếng Việt sắc nét -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink-main: #ff77a8;
+            --pink-dark: #d94b7d;
+            --pink-light: #ffd1e3;
+            --cream: #fff9f2;
+            --border-plum: #5a3456;
+            --blue-sky: #8bc6fc;
+            --blue-soft: #d7ecff;
+            --purple-soft: #e6d7ff;
+            --text-dark: #432440;
+            --green-ok: #3cc47c;
+            --red-no: #ff5268;
+            --gold: #ffca3a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #23152a;
+            font-family: 'Chakra Petch', sans-serif;
+            color: var(--text-dark);
+            image-rendering: pixelated;
+        }
+
+        /* ================= MÀN HÌNH BẮT BUỘC XOAY NGANG ĐIỆN THOẠI ================= */
+        #rotate-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: linear-gradient(180deg, #8ec5fc 0%, #f5b7d2 65%, #ffdde8 100%);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 28px;
+        }
+
+        .rotate-box {
+            background: var(--cream);
+            border: 4px solid var(--border-plum);
+            box-shadow: 0 8px 0 rgba(90, 52, 86, 0.25), inset 0 0 0 4px var(--pink-light);
+            border-radius: 16px;
+            padding: 28px 24px;
+            max-width: 340px;
+            width: 100%;
+        }
+
+        .phone-anim {
+            width: 54px;
+            height: 86px;
+            border: 4px solid var(--border-plum);
+            border-radius: 10px;
+            background: #fff;
+            margin: 0 auto 20px;
+            position: relative;
+            animation: rotatePhone 2.2s ease-in-out infinite;
+            box-shadow: 4px 4px 0 var(--pink-main);
+        }
+
+        .phone-anim::before {
+            content: "";
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 18px;
+            height: 4px;
+            background: var(--border-plum);
+            border-radius: 2px;
+        }
+
+        .phone-anim::after {
+            content: "❤";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 20px;
+            color: var(--pink-dark);
+        }
+
+        @keyframes rotatePhone {
+            0%, 20% { transform: rotate(0deg); }
+            50%, 80% { transform: rotate(-90deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .rotate-title {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.85rem;
+            color: var(--pink-dark);
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .rotate-desc {
+            font-size: 0.98rem;
+            color: var(--text-dark);
+            line-height: 1.5;
+            font-weight: 600;
+        }
+
+        @media screen and (orientation: portrait) and (max-width: 900px) {
+            #rotate-overlay {
+                display: flex !important;
+            }
+            #game-viewport {
+                display: none !important;
             }
         }
-    </script>
+
+        /* ================= KHUNG GAME CHÍNH (LANDSCAPE) ================= */
+        #game-viewport {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(180deg, #74b9ff 0%, #b5d8ff 36%, #f9c5dc 72%, #ffe3ef 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sky-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .pixel-cloud {
+            position: absolute;
+            background: #fff6fa;
+            box-shadow:
+                16px -8px 0 0 #fff6fa,
+                32px -4px 0 0 #fff6fa,
+                -14px 4px 0 0 #fff6fa,
+                46px 4px 0 0 #fff6fa,
+                0 10px 0 0 #f6cde0,
+                16px 10px 0 0 #f6cde0,
+                32px 10px 0 0 #f6cde0;
+            width: 44px;
+            height: 18px;
+            opacity: 0.92;
+            animation: driftCloud linear infinite;
+        }
+
+        .cloud-1 { top: 14%; left: -120px; transform: scale(1.3); animation-duration: 34s; }
+        .cloud-2 { top: 28%; left: -150px; transform: scale(0.95); animation-duration: 46s; animation-delay: -15s; }
+        .cloud-3 { top: 68%; left: -140px; transform: scale(1.6); animation-duration: 38s; animation-delay: -8s; }
+        .cloud-4 { top: 10%; left: -100px; transform: scale(1.1); animation-duration: 52s; animation-delay: -26s; }
+
+        @keyframes driftCloud {
+            from { left: -180px; }
+            to { left: calc(100vw + 180px); }
+        }
+
+        .bottom-clouds {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 22vh;
+            max-height: 110px;
+            background:
+                radial-gradient(circle at 8% 100%, #ffffff 34%, transparent 35%),
+                radial-gradient(circle at 22% 100%, #ffe6f2 42%, transparent 43%),
+                radial-gradient(circle at 38% 100%, #ffffff 36%, transparent 37%),
+                radial-gradient(circle at 55% 100%, #ffd8eb 44%, transparent 45%),
+                radial-gradient(circle at 72% 100%, #ffffff 38%, transparent 39%),
+                radial-gradient(circle at 88% 100%, #ffe6f2 42%, transparent 43%),
+                radial-gradient(circle at 98% 100%, #ffffff 34%, transparent 35%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .top-tools {
+            position: fixed;
+            top: 10px;
+            right: 12px;
+            z-index: 60;
+            display: flex;
+            gap: 8px;
+        }
+
+        .tool-btn {
+            background: rgba(255, 249, 242, 0.92);
+            border: 3px solid var(--border-plum);
+            border-radius: 10px;
+            padding: 5px 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--border-plum);
+            cursor: pointer;
+            box-shadow: 0 3px 0 var(--border-plum);
+            transition: transform 0.1s ease;
+        }
+
+        .tool-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 0 0 var(--border-plum);
+        }
+
+        /* ================= HỆ THỐNG MÀN HÌNH ================= */
+        .screen {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(8px, 2vh, 20px) clamp(12px, 3vw, 32px);
+        }
+
+        .screen.active {
+            display: flex;
+            animation: screenFade 0.32s ease;
+        }
+
+        @keyframes screenFade {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .pixel-panel {
+            background: var(--cream);
+            border: 4px solid var(--border-plum);
+            border-radius: 14px;
+            box-shadow:
+                0 6px 0 rgba(90, 52, 86, 0.24),
+                inset 0 0 0 4px #ffe4f0;
+        }
+
+        .ribbon-title {
+            position: relative;
+            background: #ff9ec4;
+            border: 3px solid var(--border-plum);
+            color: #fff;
+            padding: 6px 26px;
+            border-radius: 8px;
+            font-family: 'Press Start 2P', 'Chakra Petch', sans-serif;
+            font-size: clamp(0.7rem, 1.9vw, 1rem);
+            text-shadow: 2px 2px 0 var(--border-plum);
+            box-shadow: 0 4px 0 rgba(90, 52, 86, 0.25);
+            letter-spacing: 0.5px;
+            margin-bottom: clamp(8px, 2vh, 18px);
+        }
+
+        .pixel-btn {
+            background: linear-gradient(180deg, #ff99c2 0%, #ff6b9e 100%);
+            border: 3px solid var(--border-plum);
+            border-radius: 12px;
+            color: #ffffff;
+            font-family: 'Press Start 2P', 'Chakra Petch', sans-serif;
+            font-size: clamp(0.75rem, 1.8vw, 1rem);
+            padding: clamp(9px, 1.8vh, 14px) clamp(20px, 3.2vw, 34px);
+            cursor: pointer;
+            text-shadow: 2px 2px 0 var(--border-plum);
+            box-shadow: 0 5px 0 var(--border-plum), inset 0 3px 0 rgba(255, 255, 255, 0.45);
+            transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+        }
+
+        .pixel-btn:hover {
+            filter: brightness(1.06);
+        }
+
+        .pixel-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 var(--border-plum);
+        }
+
+        .pixel-btn.secondary {
+            background: linear-gradient(180deg, #9ad0ff 0%, #68b0f8 100%);
+        }
+
+        .pixel-btn.gold {
+            background: linear-gradient(180deg, #ffe066 0%, #ffba08 100%);
+            color: #5a3456;
+            text-shadow: 1px 1px 0 #fff;
+        }
+
+        .back-arrow-btn {
+            position: absolute;
+            bottom: 14px;
+            left: 16px;
+            z-index: 25;
+            background: #ff77a8;
+            border: 3px solid var(--border-plum);
+            border-radius: 10px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 6px 13px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--border-plum);
+        }
+
+        .back-arrow-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 var(--border-plum);
+        }
+
+        /* ================= MÀN 1: TITLE SCREEN ================= */
+        .game-logo {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(1.35rem, 4.6vw, 2.8rem);
+            line-height: 1.38;
+            text-align: center;
+            color: #ff6b9e;
+            text-shadow:
+                3px 3px 0 #ffffff,
+                -3px -3px 0 #ffffff,
+                3px -3px 0 #ffffff,
+                -3px 3px 0 #ffffff,
+                0 6px 0 var(--border-plum);
+            margin-bottom: clamp(14px, 3vh, 26px);
+            animation: floatTitle 2.4s ease-in-out infinite;
+        }
+
+        @keyframes floatTitle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .start-btn-big {
+            font-size: clamp(1rem, 2.8vw, 1.45rem);
+            padding: clamp(12px, 2.2vh, 18px) clamp(32px, 5vw, 54px);
+            margin-bottom: clamp(12px, 2.6vh, 22px);
+        }
+
+        .anniversary-sub {
+            font-family: 'Press Start 2P', 'Chakra Petch', sans-serif;
+            font-size: clamp(0.72rem, 1.9vw, 1rem);
+            color: #ffffff;
+            text-shadow: 2px 2px 0 var(--border-plum), -1px -1px 0 var(--border-plum);
+            letter-spacing: 1px;
+        }
+
+        /* ================= MÀN 2: SELECT CHARACTER ================= */
+        .select-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(14px, 3.5vw, 38px);
+            width: 100%;
+            max-width: 680px;
+        }
+
+        .char-card {
+            flex: 1;
+            max-width: 240px;
+            background: var(--cream);
+            border: 4px solid var(--border-plum);
+            border-radius: 16px;
+            padding: clamp(10px, 2vh, 16px);
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 6px 0 rgba(90, 52, 86, 0.25);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .char-card.girl { background: linear-gradient(180deg, #f3e8ff 0%, #fff7fb 100%); }
+        .char-card.boy  { background: linear-gradient(180deg, #dff1ff 0%, #f5fbff 100%); }
+
+        .char-card:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 10px 0 rgba(90, 52, 86, 0.3);
+        }
+
+        .char-tag {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(0.55rem, 1.2vw, 0.72rem);
+            background: rgba(255, 255, 255, 0.85);
+            border: 2px solid var(--border-plum);
+            border-radius: 6px;
+            padding: 4px 8px;
+            display: inline-block;
+            margin-bottom: 8px;
+            color: var(--border-plum);
+        }
+
+        .char-avatar-box {
+            width: clamp(84px, 22vh, 128px);
+            height: clamp(84px, 22vh, 128px);
+            margin: 0 auto 8px;
+            background: #ffffff;
+            border: 3px solid var(--border-plum);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .char-avatar-box img,
+        .char-avatar-box svg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .char-name {
+            font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+            font-weight: 700;
+            color: var(--border-plum);
+        }
+
+        .char-role-hint {
+            font-size: 0.76rem;
+            color: #8b5a82;
+            margin-top: 2px;
+        }
+
+        .center-heart {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            animation: heartBeat 1.2s ease-in-out infinite;
+            filter: drop-shadow(0 3px 0 rgba(90, 52, 86, 0.25));
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.18); }
+        }
+
+        /* ================= MÀN 3: CHARACTER PROFILE & STATS ================= */
+        .profile-panel {
+            width: 100%;
+            max-width: 580px;
+            padding: clamp(14px, 2.6vh, 22px) clamp(16px, 3vw, 28px);
+            display: grid;
+            grid-template-columns: clamp(110px, 24vh, 165px) 1fr;
+            gap: clamp(14px, 2.8vw, 26px);
+            align-items: center;
+        }
+
+        .profile-sprite-frame {
+            width: 100%;
+            aspect-ratio: 1 / 1.05;
+            background: #ffffff;
+            border: 4px solid var(--border-plum);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: inset 0 0 0 4px #f5e6ff;
+        }
+
+        .profile-sprite-frame img,
+        .profile-sprite-frame svg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .profile-name {
+            font-size: clamp(1.25rem, 3vw, 1.7rem);
+            font-weight: 700;
+            color: var(--border-plum);
+        }
+
+        .profile-lv {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(0.6rem, 1.3vw, 0.78rem);
+            color: var(--pink-dark);
+        }
+
+        .profile-traits {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px 10px;
+            font-size: clamp(0.82rem, 1.6vw, 0.94rem);
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #5b3a58;
+        }
+
+        .profile-stats-preview {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .mini-stat-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        .mini-stat-label {
+            width: 72px;
+            color: var(--border-plum);
+        }
+
+        .mini-stat-track {
+            flex: 1;
+            height: 10px;
+            background: #eedef0;
+            border: 2px solid var(--border-plum);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .mini-stat-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff77a8, #ffb347);
+            transition: width 0.5s ease;
+        }
+
+        .profile-actions {
+            margin-top: clamp(10px, 2vh, 18px);
+        }
+
+        /* ================= MÀN 4: GAMEPLAY (HỘI THOẠI & TRẮC NGHIỆM) ================= */
+        .game-shell {
+            width: 100%;
+            max-width: 880px;
+            height: 100%;
+            max-height: 520px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: clamp(6px, 1.4vh, 12px);
+        }
+
+        .hud-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: rgba(255, 249, 242, 0.94);
+            border: 3px solid var(--border-plum);
+            border-radius: 12px;
+            padding: 6px 12px;
+            margin-right: 92px;
+            box-shadow: 0 4px 0 rgba(90, 52, 86, 0.2);
+        }
+
+        .hud-chapter {
+            font-weight: 700;
+            font-size: clamp(0.76rem, 1.6vw, 0.96rem);
+            color: var(--pink-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .hud-stats {
+            display: flex;
+            align-items: center;
+            gap: clamp(6px, 1.4vw, 14px);
+            font-size: clamp(0.72rem, 1.4vw, 0.86rem);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .hud-pill {
+            background: #ffe6f1;
+            border: 2px solid var(--border-plum);
+            border-radius: 8px;
+            padding: 2px 8px;
+            color: var(--border-plum);
+        }
+
+        .hud-pill.score {
+            background: #fff1b8;
+        }
+
+        .stage-middle {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: clamp(92px, 20vh, 138px) 1fr clamp(92px, 20vh, 138px);
+            gap: clamp(8px, 1.8vw, 16px);
+            align-items: center;
+        }
+
+        .actor-slot {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .actor-frame {
+            width: clamp(78px, 18vh, 120px);
+            height: clamp(78px, 18vh, 120px);
+            background: #fff;
+            border: 3px solid var(--border-plum);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 5px 0 rgba(90, 52, 86, 0.22);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .actor-frame img,
+        .actor-frame svg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .actor-name-tag {
+            margin-top: 4px;
+            background: var(--border-plum);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+
+        .actor-slot.happy .actor-frame {
+            border-color: var(--green-ok);
+            animation: bounceHappy 0.55s ease infinite;
+        }
+
+        .actor-slot.angry .actor-frame {
+            border-color: var(--red-no);
+            animation: shakeAngry 0.36s ease 2;
+        }
+
+        @keyframes bounceHappy {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px) scale(1.04); }
+        }
+
+        @keyframes shakeAngry {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px) rotate(-3deg); }
+            75% { transform: translateX(6px) rotate(3deg); }
+        }
+
+        .emotion-bubble {
+            position: absolute;
+            top: -18px;
+            right: -6px;
+            background: #ffffff;
+            border: 3px solid var(--border-plum);
+            border-radius: 12px;
+            padding: 3px 8px;
+            font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+            box-shadow: 0 3px 0 rgba(90, 52, 86, 0.25);
+            opacity: 0;
+            transform: scale(0.4) translateY(10px);
+            pointer-events: none;
+            z-index: 20;
+            transition: all 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+        }
+
+        .emotion-bubble.show {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .dialogue-box {
+            height: 100%;
+            min-height: 0;
+            background: var(--cream);
+            border: 4px solid var(--border-plum);
+            border-radius: 14px;
+            padding: clamp(8px, 1.6vh, 14px) clamp(10px, 2vw, 18px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 5px 0 rgba(90, 52, 86, 0.22), inset 0 0 0 3px #ffe8f3;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dialogue-speaker {
+            font-size: clamp(0.72rem, 1.4vw, 0.85rem);
+            font-weight: 700;
+            color: var(--pink-dark);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .dialogue-content-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 0;
+        }
+
+        .memory-thumb {
+            width: clamp(58px, 13vh, 92px);
+            height: clamp(58px, 13vh, 92px);
+            border: 3px solid var(--border-plum);
+            border-radius: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #e9f4ff;
+            display: none;
+        }
+
+        .memory-thumb.has-photo {
+            display: block;
+        }
+
+        .memory-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .dialogue-text {
+            font-size: clamp(0.84rem, 1.8vw, 1.05rem);
+            line-height: 1.45;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .reaction-banner {
+            margin-top: 6px;
+            font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .reaction-banner.correct {
+            display: block;
+            background: #dcfce7;
+            border: 2px solid var(--green-ok);
+            color: #166534;
+        }
+
+        .reaction-banner.wrong {
+            display: block;
+            background: #ffe4e6;
+            border: 2px solid var(--red-no);
+            color: #9f1239;
+        }
+
+        .choices-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: clamp(6px, 1.3vh, 10px) clamp(8px, 1.6vw, 14px);
+        }
+
+        .choice-btn {
+            background: #ffffff;
+            border: 3px solid var(--border-plum);
+            border-radius: 12px;
+            padding: clamp(7px, 1.4vh, 11px) 12px;
+            text-align: left;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: clamp(0.76rem, 1.55vw, 0.94rem);
+            font-weight: 700;
+            color: var(--text-dark);
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--border-plum);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.1s ease, background 0.15s ease;
+        }
+
+        .choice-btn:hover:not(:disabled) {
+            background: #fff0f7;
+            transform: translateY(-2px);
+        }
+
+        .choice-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 var(--border-plum);
+        }
+
+        .choice-btn:disabled {
+            cursor: default;
+            opacity: 0.78;
+        }
+
+        .choice-btn.is-correct {
+            background: #bbf7d0 !important;
+            border-color: #15803d !important;
+            color: #14532d !important;
+            opacity: 1 !important;
+        }
+
+        .choice-btn.is-wrong {
+            background: #fecdd3 !important;
+            border-color: #be123c !important;
+            color: #881337 !important;
+            opacity: 1 !important;
+        }
+
+        .choice-badge {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: var(--pink-light);
+            border: 2px solid var(--border-plum);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .next-row {
+            display: none;
+            justify-content: flex-end;
+        }
+
+        .next-row.show {
+            display: flex;
+        }
+
+        .floating-fx {
+            position: fixed;
+            z-index: 80;
+            pointer-events: none;
+            font-size: 1.8rem;
+            animation: floatUpFx 1.15s ease-out forwards;
+        }
+
+        @keyframes floatUpFx {
+            0% { opacity: 0; transform: translateY(0) scale(0.5); }
+            20% { opacity: 1; transform: translateY(-18px) scale(1.2); }
+            100% { opacity: 0; transform: translateY(-95px) scale(0.95); }
+        }
+
+        /* ================= MÀN MINI-GAME XEN KẼ GIỮA CÁC CHAP ================= */
+        .minigame-shell {
+            width: 100%;
+            max-width: 780px;
+            height: 100%;
+            max-height: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .minigame-hud {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(255, 249, 242, 0.95);
+            border: 3px solid var(--border-plum);
+            border-radius: 12px;
+            padding: 6px 14px;
+            margin-right: 92px;
+            box-shadow: 0 4px 0 rgba(90, 52, 86, 0.2);
+            font-weight: 700;
+            font-size: clamp(0.76rem, 1.6vw, 0.94rem);
+        }
+
+        .minigame-title {
+            color: var(--pink-dark);
+        }
+
+        .minigame-metrics {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .minigame-stage {
+            flex: 1;
+            min-height: 0;
+            position: relative;
+            background: rgba(255, 249, 242, 0.92);
+            border: 4px solid var(--border-plum);
+            border-radius: 14px;
+            box-shadow: 0 6px 0 rgba(90, 52, 86, 0.22), inset 0 0 0 4px #ffe4f0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        #catch-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border-radius: 8px;
+            background: linear-gradient(180deg, #cfe9ff 0%, #ffe6f2 100%);
+            touch-action: none;
+        }
+
+        .catch-touch-hint {
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.85);
+            border: 2px solid var(--border-plum);
+            border-radius: 999px;
+            padding: 2px 12px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--border-plum);
+            pointer-events: none;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(64px, 118px));
+            grid-template-rows: repeat(2, minmax(64px, 112px));
+            gap: clamp(8px, 1.8vw, 14px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mem-card {
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--border-plum);
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ff9ec4 0%, #ff77a8 100%);
+            box-shadow: 0 4px 0 var(--border-plum);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.4rem, 4vw, 2.2rem);
+            color: #fff;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .mem-card:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 var(--border-plum);
+        }
+
+        .mem-card.flipped,
+        .mem-card.matched {
+            background: #ffffff;
+            color: var(--text-dark);
+            transform: scale(1.03);
+        }
+
+        .mem-card.matched {
+            background: #dcfce7;
+            border-color: var(--green-ok);
+            box-shadow: 0 3px 0 #15803d;
+        }
+
+        .mem-card-label {
+            font-size: 0.66rem;
+            font-weight: 700;
+            color: var(--border-plum);
+            margin-top: 2px;
+        }
+
+        .charge-wrap {
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            text-align: center;
+        }
+
+        .charge-actors {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .charge-chibi {
+            width: clamp(68px, 16vh, 96px);
+            height: clamp(74px, 18vh, 106px);
+            background: #fff;
+            border: 3px solid var(--border-plum);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .charge-meter-track {
+            width: 100%;
+            height: 24px;
+            background: #f1dff0;
+            border: 3px solid var(--border-plum);
+            border-radius: 999px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .charge-meter-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff77a8, #ff4f8b, #ffca3a);
+            transition: width 0.08s linear;
+        }
+
+        .charge-heart-btn {
+            background: linear-gradient(180deg, #ff85b3 0%, #ff477e 100%);
+            border: 4px solid var(--border-plum);
+            border-radius: 999px;
+            padding: 10px 28px;
+            color: #fff;
+            font-family: 'Press Start 2P', 'Chakra Petch', sans-serif;
+            font-size: clamp(0.75rem, 1.8vw, 0.95rem);
+            cursor: pointer;
+            box-shadow: 0 5px 0 var(--border-plum);
+            text-shadow: 2px 2px 0 var(--border-plum);
+        }
+
+        .charge-heart-btn:active {
+            transform: scale(0.94) translateY(3px);
+            box-shadow: 0 2px 0 var(--border-plum);
+        }
+
+        .minigame-result-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 249, 242, 0.95);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-align: center;
+            padding: 16px;
+            z-index: 15;
+        }
+
+        .minigame-result-overlay.show {
+            display: flex;
+            animation: screenFade 0.25s ease;
+        }
+
+        /* ================= MÀN 5: LEVEL UP ================= */
+        .levelup-hearts {
+            font-size: clamp(2.1rem, 5.5vw, 3.2rem);
+            letter-spacing: 12px;
+            margin-bottom: 10px;
+            animation: heartBeat 1s ease-in-out infinite;
+        }
+
+        .levelup-title {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(1.4rem, 4.4vw, 2.5rem);
+            color: #ff4f8b;
+            text-shadow: 3px 3px 0 #fff, -3px -3px 0 #fff, 0 5px 0 var(--border-plum);
+            margin-bottom: 12px;
+        }
+
+        .levelup-summary {
+            background: rgba(255, 249, 242, 0.94);
+            border: 3px solid var(--border-plum);
+            border-radius: 12px;
+            padding: 10px 22px;
+            font-weight: 700;
+            font-size: clamp(0.85rem, 1.8vw, 1.05rem);
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        /* ================= MÀN 6: YOU RECEIVED A MAIL ================= */
+        .mail-heading {
+            font-family: 'Press Start 2P', 'Chakra Petch', sans-serif;
+            font-size: clamp(0.85rem, 2.4vw, 1.25rem);
+            color: var(--pink-dark);
+            text-shadow: 2px 2px 0 #ffffff;
+            margin-bottom: 14px;
+        }
+
+        .mail-card {
+            background: var(--cream);
+            border: 4px solid var(--border-plum);
+            border-radius: 18px;
+            padding: clamp(14px, 3vh, 24px) clamp(24px, 4vw, 40px);
+            text-align: center;
+            box-shadow: 0 7px 0 rgba(90, 52, 86, 0.25), inset 0 0 0 4px #ffe0ee;
+        }
+
+        .pixel-envelope {
+            font-size: clamp(3rem, 9vh, 4.6rem);
+            display: block;
+            margin-bottom: 12px;
+            animation: floatTitle 1.8s ease-in-out infinite;
+        }
+
+        /* ================= MÀN 7: BỨC TÂM THƯ CUỐI GAME ================= */
+        .letter-wrapper {
+            width: 100%;
+            max-width: 680px;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .letter-paper {
+            width: 100%;
+            max-height: 68vh;
+            overflow-y: auto;
+            background:
+                repeating-linear-gradient(
+                    0deg,
+                    #fffdf9 0px,
+                    #fffdf9 26px,
+                    #f5e4ee 27px
+                );
+            border: 4px solid var(--border-plum);
+            border-radius: 12px;
+            padding: clamp(14px, 2.8vh, 24px) clamp(18px, 3.5vw, 30px);
+            box-shadow: 0 8px 0 rgba(90, 52, 86, 0.25);
+            transform: rotate(-0.8deg);
+        }
+
+        .letter-paper-title {
+            font-family: 'Press Start 2P', 'Chakra Petch', sans-serif;
+            font-size: clamp(0.8rem, 2vw, 1.05rem);
+            color: var(--pink-dark);
+            text-align: center;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .letter-paper-body {
+            font-size: clamp(0.86rem, 1.7vw, 1.02rem);
+            line-height: 1.75;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .letter-paper-body p + p {
+            margin-top: 8px;
+        }
+
+        .letter-sign {
+            text-align: right;
+            margin-top: 12px;
+            font-weight: 700;
+            color: var(--pink-dark);
+            font-size: 1rem;
+        }
+
+        .letter-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* ================= MÀN 8: BẢNG ĐIỂM & CHIA SẺ CHO NGƯỜI KHÁC XEM ================= */
+        .share-container {
+            width: 100%;
+            max-width: 720px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .share-card-preview {
+            width: 100%;
+            background: linear-gradient(135deg, #fff8fc 0%, #eef7ff 100%);
+            border: 4px solid var(--border-plum);
+            border-radius: 16px;
+            padding: clamp(12px, 2.2vh, 18px) clamp(14px, 2.8vw, 24px);
+            box-shadow: 0 7px 0 rgba(90, 52, 86, 0.25);
+            display: grid;
+            grid-template-columns: clamp(90px, 20vh, 130px) 1fr;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .share-avatar-box {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #fff;
+            border: 3px solid var(--border-plum);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .share-avatar-box img,
+        .share-avatar-box svg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .share-rank-badge {
+            display: inline-block;
+            background: #ffe066;
+            border: 2px solid var(--border-plum);
+            border-radius: 8px;
+            padding: 3px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--border-plum);
+            margin-bottom: 6px;
+        }
+
+        .share-score-big {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(0.95rem, 2.4vw, 1.35rem);
+            color: var(--pink-dark);
+            margin-bottom: 6px;
+        }
+
+        .share-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .share-stat-box {
+            background: #ffffff;
+            border: 2px solid var(--border-plum);
+            border-radius: 8px;
+            padding: 4px 6px;
+            text-align: center;
+            font-size: 0.74rem;
+            font-weight: 700;
+        }
+
+        .share-stat-box span {
+            display: block;
+            font-size: 0.92rem;
+            color: var(--pink-dark);
+        }
+
+        .share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        #toast-msg {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            z-index: 200;
+            background: var(--border-plum);
+            color: #fff;
+            border: 3px solid #fff;
+            border-radius: 999px;
+            padding: 8px 20px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s ease;
+        }
+
+        #toast-msg.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media screen and (max-height: 440px) {
+            .ribbon-title { margin-bottom: 6px; padding: 4px 18px; }
+            .hud-bar { padding: 4px 10px; }
+            .actor-name-tag { font-size: 0.65rem; padding: 1px 8px; }
+            .choice-btn { padding: 5px 10px; font-size: 0.75rem; }
+            .letter-paper { max-height: 62vh; padding: 10px 16px; }
+            .pixel-btn { padding: 7px 16px; font-size: 0.72rem; }
+        }
+    </style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white">
+<body>
 
-    <!-- Khung chứa trung tâm -->
-    <main class="w-full max-w-2xl mx-auto px-4 py-8 sm:py-12">
-
-        <!-- Thẻ Khảo Sát Chính -->
-        <section id="survey-card" class="bg-white/95 text-slate-800 rounded-3xl shadow-2xl shadow-black/40 border border-white/20 overflow-hidden">
-            <!-- Phần đầu thẻ -->
-            <div class="bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500 px-6 py-7 sm:px-8 text-white">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold tracking-wide uppercase mb-3">
-                    <span>🔒</span>
-                    <span>Khảo sát riêng tư • Chỉ mất 2 phút</span>
-                </div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                    Đôi Điều Về Ngọc Phú
-                </h1>
-                <p class="mt-2 text-sm sm:text-base text-indigo-100 leading-relaxed">
-                    Điền nhanh vài câu hỏi ngắn bên dưới nhé. Câu trả lời sẽ được gửi trực tiếp về hệ thống riêng và không hiển thị lại trên màn hình.
-                </p>
-            </div>
-
-            <!-- Biểu mẫu khảo sát -->
-            <form id="secret-survey-form" class="p-6 sm:p-8 space-y-6" novalidate>
-
-                <!-- Khu vực báo lỗi nội tuyến (không dùng alert) -->
-                <div id="form-error-box" class="hidden rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 text-sm font-medium text-rose-700">
-                </div>
-
-                <!-- Câu 1 -->
-                <div class="space-y-2">
-                    <label for="q-color" class="block text-sm sm:text-base font-bold text-slate-800">
-                        1. Màu sắc mà anh thích nhất là màu gì? <span class="text-rose-500">*</span>
-                    </label>
-                    <input
-                        id="q-color"
-                        name="mau_yeu_thich"
-                        type="text"
-                        required
-                        placeholder="Ví dụ: Đen - Trắng, Xanh dương..."
-                        class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition"
-                    >
-                </div>
-
-                <!-- Câu 2 -->
-                <div class="space-y-2">
-                    <label for="q-food" class="block text-sm sm:text-base font-bold text-slate-800">
-                        2. Món ăn nào mà anh ghét nhất (nhìn là muốn né)? <span class="text-rose-500">*</span>
-                    </label>
-                    <input
-                        id="q-food"
-                        name="mon_an_ghet_nhat"
-                        type="text"
-                        required
-                        placeholder="Ví dụ: Hành lá, mướp đắng, hải sản..."
-                        class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition"
-                    >
-                </div>
-
-                <!-- Câu 3 -->
-                <div class="space-y-2">
-                    <label for="q-topic" class="block text-sm sm:text-base font-bold text-slate-800">
-                        3. Câu chuyện nào anh thấy hai đứa nói mãi không hết (hoặc điều thích làm cùng nhau nhất)? <span class="text-rose-500">*</span>
-                    </label>
-                    <textarea
-                        id="q-topic"
-                        name="chuyen_noi_mai_khong_het"
-                        rows="2"
-                        required
-                        placeholder="Chia sẻ ngắn gọn điều hai đứa hay nói hoặc làm cùng nhau nhất..."
-                        class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition resize-none"
-                    ></textarea>
-                </div>
-
-                <!-- Câu 4 -->
-                <div class="space-y-2">
-                    <label for="q-hate" class="block text-sm sm:text-base font-bold text-slate-800">
-                        4. Trong tình cảm, điều mà anh ghét nhất là gì? <span class="text-rose-500">*</span>
-                    </label>
-                    <input
-                        id="q-hate"
-                        name="dieu_ghet_nhat"
-                        type="text"
-                        required
-                        placeholder="Ví dụ: Sự im lặng, nói dối, không tôn trọng nhau..."
-                        class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition"
-                    >
-                </div>
-
-                <!-- Câu 5 -->
-                <div class="space-y-2">
-                    <label for="q-fear" class="block text-sm sm:text-base font-bold text-slate-800">
-                        5. Điều mà anh sợ nhất là gì? <span class="text-rose-500">*</span>
-                    </label>
-                    <input
-                        id="q-fear"
-                        name="dieu_so_nhat"
-                        type="text"
-                        required
-                        placeholder="Chia sẻ thật lòng nỗi sợ lớn nhất của anh..."
-                        class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition"
-                    >
-                </div>
-
-                <hr class="border-slate-200">
-
-                <!-- Câu 6 -->
-                <div class="space-y-2">
-                    <label for="q-traits" class="block text-sm sm:text-base font-bold text-slate-800">
-                        6. 3 – 4 đặc điểm / sở thích nổi bật của anh
-                    </label>
-                    <input
-                        id="q-traits"
-                        name="so_thich_dac_diem"
-                        type="text"
-                        placeholder="Ví dụ: Thích cafe, chơi thể thao, nấu ăn, nghe nhạc..."
-                        class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition"
-                    >
-                </div>
-
-                <!-- Câu 7 -->
-                <div class="space-y-2">
-                    <label for="q-first-meet" class="block text-sm sm:text-base font-bold text-slate-800">
-                        7. Ấn tượng đầu tiên ở buổi gặp ngày 19/12/2025 là gì? <span class="text-xs font-medium text-slate-400">(Không bắt buộc)</span>
-                    </label>
-                    <textarea
-                        id="q-first-meet"
-                        name="an_tuong_lan_dau"
-                        rows="2"
-                        placeholder="Cảm nhận đầu tiên lúc gặp mặt hôm đó..."
-                        class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition resize-none"
-                    ></textarea>
-                </div>
-
-                <!-- Câu 8 -->
-                <div class="space-y-2">
-                    <label for="q-note" class="block text-sm sm:text-base font-bold text-slate-800">
-                        8. Một lời nhắn riêng anh muốn gửi gắm <span class="text-xs font-medium text-slate-400">(Không bắt buộc)</span>
-                    </label>
-                    <textarea
-                        id="q-note"
-                        name="loi_nhan_rieng"
-                        rows="3"
-                        placeholder="Viết vài dòng nhắn nhủ nếu anh muốn..."
-                        class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition resize-none"
-                    ></textarea>
-                </div>
-
-                <!-- Nút gửi -->
-                <div class="pt-2">
-                    <button
-                        id="submit-btn"
-                        type="submit"
-                        class="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 active:scale-[0.99] text-white font-bold text-base py-3.5 px-6 shadow-lg shadow-indigo-600/30 transition disabled:opacity-60 disabled:cursor-not-allowed"
-                    >
-                        <span id="submit-btn-text">Gửi Câu Trả Lời</span>
-                        <span id="submit-spinner" class="hidden w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin"></span>
-                    </button>
-                    <p class="mt-3 text-center text-xs text-slate-400">
-                        🔒 Dữ liệu được gửi trực tiếp & ẩn ngay sau khi hoàn tất.
-                    </p>
-                </div>
-            </form>
-        </section>
-
-        <!-- Màn hình hoàn tất (không hiển thị lại bất kỳ đáp án nào để giữ bí mật tuyệt đối) -->
-        <section id="success-card" class="hidden bg-white/95 text-slate-800 rounded-3xl shadow-2xl shadow-black/40 border border-white/20 p-8 sm:p-10 text-center space-y-4">
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl shadow-inner">
-                ✓
-            </div>
-            <h2 class="text-2xl font-extrabold text-slate-900">
-                Đã ghi nhận thành công!
-            </h2>
-            <p class="text-sm sm:text-base text-slate-600 max-w-md mx-auto leading-relaxed">
-                Cảm ơn anh đã dành thời gian hoàn thành phiếu khảo sát. Nội dung đã được lưu bảo mật và xóa khỏi màn hình này. Bạn có thể đóng trang ngay bây giờ.
+    <!-- MÀN HÌNH BẮT BUỘC XOAY NGANG TRÊN ĐIỆN THOẠI -->
+    <div id="rotate-overlay">
+        <div class="rotate-box">
+            <div class="phone-anim"></div>
+            <div class="rotate-title">XOAY NGANG ĐIỆN THOẠI</div>
+            <p class="rotate-desc">
+                Trò chơi được thiết kế dành riêng cho màn hình ngang. Bạn hãy xoay ngang điện thoại lại để bắt đầu nhé! 💖
             </p>
+        </div>
+    </div>
+
+    <!-- KHUNG GAME CHÍNH -->
+    <div id="game-viewport">
+        <div class="sky-layer">
+            <div class="pixel-cloud cloud-1"></div>
+            <div class="pixel-cloud cloud-2"></div>
+            <div class="pixel-cloud cloud-3"></div>
+            <div class="pixel-cloud cloud-4"></div>
+        </div>
+        <div class="bottom-clouds"></div>
+
+        <div class="top-tools">
+            <button class="tool-btn" id="btn-music" title="Bật / Tắt nhạc 8-bit">🔊 Nhạc</button>
+            <button class="tool-btn" id="btn-fullscreen" title="Toàn màn hình">⛶</button>
+        </div>
+
+        <!-- MÀN 1: BẮT ĐẦU -->
+        <section class="screen active" id="screen-title">
+            <h1 class="game-logo" id="ui-game-title">Our Love<br>Level Up</h1>
+            <button class="pixel-btn start-btn-big" id="btn-start">START</button>
+            <div class="anniversary-sub" id="ui-game-sub">Kỷ Niệm Của Chúng Mình</div>
         </section>
 
-    </main>
+        <!-- MÀN 2: CHỌN NHÂN VẬT -->
+        <section class="screen" id="screen-select">
+            <div class="ribbon-title">Select Character</div>
+            <div class="select-row">
+                <div class="char-card girl" id="card-girl">
+                    <div class="char-tag">Player 1</div>
+                    <div class="char-avatar-box" id="select-avatar-girl"></div>
+                    <div class="char-name" id="select-name-girl">Phương Anh</div>
+                    <div class="char-role-hint">Góc nhìn nhân vật nữ</div>
+                </div>
+
+                <div class="center-heart">💖</div>
+
+                <div class="char-card boy" id="card-boy">
+                    <div class="char-tag">Player 2</div>
+                    <div class="char-avatar-box" id="select-avatar-boy"></div>
+                    <div class="char-name" id="select-name-boy">Ngọc Phú</div>
+                    <div class="char-role-hint">Góc nhìn nhân vật nam</div>
+                </div>
+            </div>
+            <button class="back-arrow-btn" id="btn-back-title">◀</button>
+        </section>
+
+        <!-- MÀN 3: CHỈ SỐ & THÔNG TIN NHÂN VẬT -->
+        <section class="screen" id="screen-profile">
+            <div class="pixel-panel profile-panel">
+                <div class="profile-sprite-frame" id="profile-avatar"></div>
+                <div>
+                    <div class="profile-header">
+                        <span class="profile-name" id="profile-name">Tên NV</span>
+                        <span class="profile-lv" id="profile-lv">Lv.1</span>
+                    </div>
+                    <ul class="profile-traits" id="profile-traits"></ul>
+                    <div class="profile-stats-preview" id="profile-stats-preview"></div>
+                </div>
+            </div>
+            <div class="profile-actions">
+                <button class="pixel-btn" id="btn-confirm-char">SELECT</button>
+            </div>
+            <button class="back-arrow-btn" id="btn-back-select">◀</button>
+        </section>
+
+        <!-- MÀN 4: CHƠI GAME THEO CHAP -->
+        <section class="screen" id="screen-gameplay">
+            <div class="game-shell">
+                <div class="hud-bar">
+                    <div class="hud-chapter" id="hud-chapter">Stage 1: Lần Đầu Nhắn Tin</div>
+                    <div class="hud-stats">
+                        <div class="hud-pill score">⭐ <span id="hud-score">0</span></div>
+                        <div class="hud-pill">🧠 <span id="hud-memory">50</span></div>
+                        <div class="hud-pill">💕 <span id="hud-romance">50</span></div>
+                        <div class="hud-pill">🤝 <span id="hud-bond">50</span></div>
+                    </div>
+                </div>
+
+                <div class="stage-middle">
+                    <div class="actor-slot" id="slot-player">
+                        <div class="emotion-bubble" id="bubble-player">🥰</div>
+                        <div class="actor-frame" id="avatar-player"></div>
+                        <div class="actor-name-tag" id="name-player">Bạn</div>
+                    </div>
+
+                    <div class="dialogue-box">
+                        <div class="dialogue-speaker">
+                            <span id="dialogue-speaker-name">Đối phương hỏi:</span>
+                            <span id="dialogue-progress">1/10</span>
+                        </div>
+                        <div class="dialogue-content-wrap">
+                            <div class="memory-thumb" id="memory-thumb">
+                                <img id="memory-img" src="" alt="Kỷ niệm">
+                            </div>
+                            <div class="dialogue-text" id="dialogue-text"></div>
+                        </div>
+                        <div class="reaction-banner" id="reaction-banner"></div>
+                    </div>
+
+                    <div class="actor-slot" id="slot-partner">
+                        <div class="emotion-bubble" id="bubble-partner">💖</div>
+                        <div class="actor-frame" id="avatar-partner"></div>
+                        <div class="actor-name-tag" id="name-partner">Người ấy</div>
+                    </div>
+                </div>
+
+                <div class="choices-grid" id="choices-grid"></div>
+
+                <div class="next-row" id="next-row">
+                    <button class="pixel-btn" id="btn-next-chap">Tiếp theo ▶</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÀN MINI-GAME PHỤ XEN KẼ GIỮA CÁC CHAP -->
+        <section class="screen" id="screen-minigame">
+            <div class="minigame-shell">
+                <div class="minigame-hud">
+                    <div class="minigame-title" id="mg-title">🎮 Mini Game</div>
+                    <div class="minigame-metrics">
+                        <span class="hud-pill" id="mg-timer">⏱ 15s</span>
+                        <span class="hud-pill score" id="mg-score">⭐ 0</span>
+                    </div>
+                </div>
+                <div class="minigame-stage" id="mg-stage">
+                    <div id="mg-content" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;"></div>
+                    <div class="minigame-result-overlay" id="mg-result">
+                        <div style="font-size:2.2rem;" id="mg-result-emoji">🎉</div>
+                        <div style="font-family:'Press Start 2P','Chakra Petch',sans-serif;color:var(--pink-dark);font-size:clamp(0.85rem,2vw,1.1rem);" id="mg-result-title">HOÀN THÀNH MINI GAME!</div>
+                        <div style="font-weight:700;font-size:0.95rem;color:var(--text-dark);" id="mg-result-desc"></div>
+                        <button class="pixel-btn" id="btn-mg-continue">Tiếp tục hành trình ▶</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÀN 5: LEVEL UP -->
+        <section class="screen" id="screen-levelup">
+            <div class="levelup-hearts">💖 💖 💖</div>
+            <div class="levelup-title">LEVEL UP!</div>
+            <div class="levelup-summary" id="levelup-summary"></div>
+            <button class="pixel-btn" id="btn-to-mail">OK</button>
+        </section>
+
+        <!-- MÀN 6: BẠN NHẬN ĐƯỢC THƯ -->
+        <section class="screen" id="screen-mail">
+            <div class="mail-heading">You Received a Mail!</div>
+            <div class="mail-card">
+                <span class="pixel-envelope">💌</span>
+                <button class="pixel-btn" id="btn-open-mail">OPEN</button>
+            </div>
+        </section>
+
+        <!-- MÀN 7: BỨC TÂM THƯ -->
+        <section class="screen" id="screen-letter">
+            <div class="letter-wrapper">
+                <div class="letter-paper">
+                    <div class="letter-paper-title" id="letter-title">CONGRATULATIONS</div>
+                    <div class="letter-paper-body" id="letter-body"></div>
+                    <div class="letter-sign" id="letter-sign"></div>
+                </div>
+                <div class="letter-actions">
+                    <button class="pixel-btn gold" id="btn-go-share">🏆 Xem & Chia Sẻ Điểm</button>
+                    <button class="pixel-btn secondary" id="btn-replay-1">🔄 Chơi Lại</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÀN 8: BẢNG ĐIỂM & CHIA SẺ -->
+        <section class="screen" id="screen-share">
+            <div class="ribbon-title">Love Result Card</div>
+            <div class="share-container">
+                <div class="share-card-preview">
+                    <div class="share-avatar-box" id="share-avatar"></div>
+                    <div>
+                        <div class="share-rank-badge" id="share-rank">Danh hiệu</div>
+                        <div class="share-score-big" id="share-score-text">500 ĐIỂM</div>
+                        <div style="font-size: 0.85rem; font-weight: 700;" id="share-meta"></div>
+                        <div class="share-stats-grid" id="share-stats-grid"></div>
+                    </div>
+                </div>
+                <div class="share-buttons">
+                    <button class="pixel-btn gold" id="btn-download-card">📸 Tải Ảnh Khoe Điểm</button>
+                    <button class="pixel-btn" id="btn-copy-share">📋 Sao Chép Kết Quả</button>
+                    <button class="pixel-btn secondary" id="btn-back-letter">💌 Đọc Lại Thư</button>
+                    <button class="pixel-btn secondary" id="btn-replay-2">🔄 Chơi Lại</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <canvas id="share-export-canvas" width="900" height="500" style="display:none;"></canvas>
+    <div id="toast-msg"></div>
 
     <script>
         /* ============================================================================
-           CẤU HÌNH FORMSPREE GỬI THẲNG VỀ MAIL CỦA BẠN
-           - Đang dùng sẵn link Formspree bạn đã tạo. Nếu muốn tách riêng hộp thư,
-             chỉ cần thay đường dẫn FORMSPREE_ENDPOINT bên dưới.
+           KHU VỰC DỮ LIỆU GAME (CHỈ THAY ĐỔI TRONG CODE)
+           - Đã cập nhật chuẩn toàn bộ mốc thời gian & câu hỏi của Phương Anh & Ngọc Phú.
            ============================================================================ */
-        const FORMSPREE_ENDPOINT = "https://formspree.io/f/moewwjaz";
+        const GAME_CONFIG = {
+            gameTitle: "Our Love\nLevel Up",
+            gameSubtitle: "Phương Anh ❤ Ngọc Phú",
+            // Link Formspree tự động gửi ngầm kết quả chơi & chi tiết từng câu trả lời về Gmail của bạn
+            formspreeEndpoint: "https://formspree.io/f/moewwjaz",
 
-        const form = document.getElementById("secret-survey-form");
-        const surveyCard = document.getElementById("survey-card");
-        const successCard = document.getElementById("success-card");
-        const errorBox = document.getElementById("form-error-box");
-        const submitBtn = document.getElementById("submit-btn");
-        const submitBtnText = document.getElementById("submit-btn-text");
-        const submitSpinner = document.getElementById("submit-spinner");
+            characters: {
+                girl: {
+                    id: "girl",
+                    name: "Phương Anh",
+                    birthYear: 2006,            // Sinh năm 2006 -> Lv.20
+                    avatarUrl: "",              // Để trống sẽ dùng Chibi Pixel Cute mặc định
+                    traits: [
+                        "Sinh năm 2006",
+                        "Màu thích: Be - Trắng",
+                        "Ghét ăn: Cá biển",
+                        "Ghét sự giả dối"
+                    ],
+                    baseStats: {
+                        memory: 60,
+                        romance: 65,
+                        bond: 60
+                    }
+                },
+                boy: {
+                    id: "boy",
+                    name: "Ngọc Phú",
+                    birthYear: 2000,            // Sinh năm 2000 -> Lv.26
+                    avatarUrl: "",
+                    traits: [
+                        "Sinh năm 2000",
+                        "Màu thích: Xanh lá cây",
+                        "Chiều người yêu • Ít nói",
+                        "Biết lắng nghe • Ghét rau luộc"
+                    ],
+                    baseStats: {
+                        memory: 65,
+                        romance: 60,
+                        bond: 60
+                    }
+                }
+            },
 
-        // Hàm hiển thị thông báo lỗi ngay trong form
-        function showError(message) {
-            errorBox.textContent = message;
-            errorBox.classList.remove("hidden");
-            errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
+            chapters: [
+                {
+                    stageTitle: "Stage 1: Lần Đầu Nhắn Tin",
+                    photoUrl: "",
+                    question: "Hồi mới quen, ngày đầu tiên tụi mình nhắn tin với nhau là ngày nào ấy nhỉ?",
+                    choices: [
+                        { text: "12/07/2025", correct: false },
+                        { text: "20/07/2025", correct: true },
+                        { text: "02/08/2025", correct: false },
+                        { text: "25/07/2025", correct: false }
+                    ],
+                    happyReply: "Chuẩn không cần chỉnh! Ngày 20/07/2025 khởi đầu câu chuyện của hai đứa mình 🥰✨",
+                    angryReply: "Hứ! Ngày đầu tiên nhắn tin mà quên được là sao hả?! Giận 5 phút nha 😤💢",
+                    reward: { score: 100, memory: 8, romance: 5, bond: 6 }
+                },
+                {
+                    stageTitle: "Stage 2: Buổi Hẹn Đầu Tiên",
+                    photoUrl: "",
+                    question: "Thế còn ngày đầu tiên hai đứa mình chính thức đi chơi chung với nhau là khi nào?",
+                    choices: [
+                        { text: "19/12/2025", correct: true },
+                        { text: "14/12/2025", correct: false },
+                        { text: "22/12/2025", correct: false },
+                        { text: "10/12/2025", correct: false }
+                    ],
+                    happyReply: "Đúng rồi nè! 19/12/2025 đi chơi vui quá trời luôn, nhớ mãi không quên 💖🎵",
+                    angryReply: "Sai bét rồi nha! Không nhớ hôm đầu đi chơi với người ta luôn đó hả 😠💔",
+                    reward: { score: 100, memory: 8, romance: 8, bond: 6 }
+                },
+                {
+                    stageTitle: "Stage 3: Chính Thức Bên Nhau",
+                    photoUrl: "",
+                    question: "Câu này siêu quan trọng: Ngày tụi mình chính thức xác nhận mối quan hệ là ngày nào?",
+                    choices: [
+                        { text: "24/12/2025", correct: false },
+                        { text: "20/12/2025", correct: false },
+                        { text: "25/12/2025", correct: true },
+                        { text: "01/01/2026", correct: false }
+                    ],
+                    happyReply: "Xuất sắc! Giáng sinh 25/12/2025 — món quà Noel tuyệt vời nhất của hai đứa 🥰🎄",
+                    angryReply: "Ơ kìa?! Quên luôn ngày Giáng sinh xác nhận yêu nhau là phạt nặng nha 😤💢",
+                    reward: { score: 120, memory: 8, romance: 10, bond: 8 }
+                },
+                {
+                    stageTitle: "Stage 4: Cột Mốc Ra Mắt",
+                    photoUrl: "",
+                    byRole: {
+                        girl: {
+                            question: "Đố Phương Anh nhớ: Ngày đầu tiên em về thăm ra mắt gia đình Ngọc Phú là ngày nào?",
+                            choices: [
+                                { text: "09/04/2026", correct: false },
+                                { text: "19/04/2026", correct: true },
+                                { text: "29/04/2026", correct: false },
+                                { text: "19/03/2026", correct: false }
+                            ],
+                            happyReply: "Giỏi quá trời! 19/04/2026 hôm đó vừa hồi hộp vừa ấm áp đúng không nè 💖🌸",
+                            angryReply: "Hứ, lần đầu về nhà người ta mà đoán trật lất rồi kìa! Dỗi ghê 😠💢"
+                        },
+                        boy: {
+                            question: "Đố Ngọc Phú nhớ: Ngày đầu tiên anh đưa Phương Anh về ra mắt gia đình là ngày nào?",
+                            choices: [
+                                { text: "09/04/2026", correct: false },
+                                { text: "19/04/2026", correct: true },
+                                { text: "29/04/2026", correct: false },
+                                { text: "19/03/2026", correct: false }
+                            ],
+                            happyReply: "Chuẩn luôn! 19/04/2026 anh chàng hồi hộp còn hơn cả người đi ra mắt nữa đó 😆💖",
+                            angryReply: "Sai rồi nha! Hôm đưa người ta về ra mắt mà quên là bị trừ điểm nặng đó 😤💢"
+                        }
+                    },
+                    reward: { score: 120, memory: 8, romance: 8, bond: 10 }
+                },
+                {
+                    stageTitle: "Stage 5: Màu Sắc Yêu Thích",
+                    photoUrl: "",
+                    byRole: {
+                        girl: {
+                            question: "Đố Phương Anh nhớ: Màu sắc mà Ngọc Phú thích nhất là màu nào?",
+                            choices: [
+                                { text: "Màu xanh dương", correct: false },
+                                { text: "Màu lá cây", correct: true },
+                                { text: "Màu đen - trắng", correct: false },
+                                { text: "Màu đỏ đô", correct: false }
+                            ],
+                            happyReply: "Chuẩn quá trời! Ngọc Phú thích nhất màu lá cây đó, em hiểu anh ghê 🥰🍀",
+                            angryReply: "Sai rồi nha! Màu anh thích nhất là màu lá cây cơ mà, giận nhẹ đó 😤💢"
+                        },
+                        boy: {
+                            question: "Đố Ngọc Phú nhớ: Màu sắc mà Phương Anh thích nhất là màu gì?",
+                            choices: [
+                                { text: "Be - Trắng", correct: true },
+                                { text: "Đỏ - Đen", correct: false },
+                                { text: "Xanh lá - Vàng", correct: false },
+                                { text: "Tím đậm - Xám", correct: false }
+                            ],
+                            happyReply: "10 điểm tinh tế! Nhớ chuẩn màu Be - Trắng em thích luôn nè 🥰🤍",
+                            angryReply: "Hứ! Màu em thích nhất là Be - Trắng mà cũng đoán sai, giận nha 😤💢"
+                        }
+                    },
+                    reward: { score: 100, memory: 8, romance: 8, bond: 8 }
+                },
+                {
+                    stageTitle: "Stage 6: Món Ăn Ghét Nhất",
+                    photoUrl: "",
+                    byRole: {
+                        girl: {
+                            question: "Phương Anh có nhớ món ăn nào mà Ngọc Phú ghét nhất (nhìn là muốn né) không?",
+                            choices: [
+                                { text: "Cá biển", correct: false },
+                                { text: "Thịt nướng BBQ", correct: false },
+                                { text: "Rau luộc", correct: true },
+                                { text: "Bún bò Huế", correct: false }
+                            ],
+                            happyReply: "Đúng bóc luôn! Ngọc Phú sợ nhất món rau luộc, sau này nấu cơm nhớ để ý nha 😆💖",
+                            angryReply: "Trật lất rồi nè! Anh ghét nhất là rau luộc cơ, không nhớ luôn hả 😠💢"
+                        },
+                        boy: {
+                            question: "Ngọc Phú có nhớ món ăn mà Phương Anh ghét nhất là món nào không?",
+                            choices: [
+                                { text: "Trà sữa trân châu", correct: false },
+                                { text: "Gà rán giòn rụm", correct: false },
+                                { text: "Cá biển", correct: true },
+                                { text: "Lẩu thái chua cay", correct: false }
+                            ],
+                            happyReply: "Giỏi quá trời! Đi ăn nhớ tuyệt đối không gọi cá biển cho em nha 🥰✨",
+                            angryReply: "Sai bét rồi anh ơi! Em ghét nhất cá biển mà không nhớ luôn hả 😠💔"
+                        }
+                    },
+                    reward: { score: 100, memory: 8, romance: 8, bond: 8 }
+                },
+                {
+                    stageTitle: "Stage 7: Điều Thích Nhất Khi Bên Nhau",
+                    photoUrl: "",
+                    byRole: {
+                        girl: {
+                            question: "Với Ngọc Phú, điều anh thích nhất và cứ muốn mãi không chán là gì?",
+                            choices: [
+                                { text: "Ở với nhau", correct: true },
+                                { text: "Đi chơi game thâu đêm", correct: false },
+                                { text: "Ngồi bàn chuyện bóng đá", correct: false },
+                                { text: "Đi xem phim kinh dị", correct: false }
+                            ],
+                            happyReply: "Ngọt xỉu! Với anh chỉ cần được ở với nhau là đủ hạnh phúc rồi 🥰💖",
+                            angryReply: "Sai rồi nè! Điều anh thích nhất đơn giản chỉ là được ở với nhau thôi đó 😤💔"
+                        },
+                        boy: {
+                            question: "Câu chuyện nào mà Phương Anh thấy hai đứa mình cứ nói mãi không bao giờ hết?",
+                            choices: [
+                                { text: "Nói về tương lai, công việc và những ngày làm cùng nhau", correct: true },
+                                { text: "Bàn chuyện thời tiết và phim ảnh cuối tuần", correct: false },
+                                { text: "Kể chuyện tắc đường mỗi giờ tan tầm", correct: false },
+                                { text: "Tranh luận xem hôm nay ăn món gì", correct: false }
+                            ],
+                            happyReply: "Chuẩn luôn! Nói về tương lai, công việc và những ngày làm cùng nhau lúc nào cũng thấy ấm áp 🥰✨",
+                            angryReply: "Ối dồi ôi sai rồi! Quên mất câu chuyện hai đứa hay tâm sự nhất luôn hả 😤💔"
+                        }
+                    },
+                    reward: { score: 120, memory: 8, romance: 8, bond: 10 }
+                },
+                {
+                    stageTitle: "Stage 8: Điều Ghét Nhất Trong Tình Cảm",
+                    photoUrl: "",
+                    byRole: {
+                        girl: {
+                            question: "Trong tình cảm, điều mà Ngọc Phú ghét nhất là gì nhỉ?",
+                            choices: [
+                                { text: "Đi chơi bị kẹt xe giờ tan tầm", correct: false },
+                                { text: "Lạnh nhạt, không quan tâm, phản bội, không thấu hiểu nhau", correct: true },
+                                { text: "Nhắn tin trả lời chậm vài phút", correct: false },
+                                { text: "Không chọn được quán ăn tối", correct: false }
+                            ],
+                            happyReply: "10 điểm thấu hiểu! Hai đứa mình sẽ luôn quan tâm và hiểu nhau thật nhiều nhé 💖✨",
+                            angryReply: "Sai rồi em ơi! Anh ghét nhất là sự lạnh nhạt, không quan tâm và không thấu hiểu nhau đó 😤💢"
+                        },
+                        boy: {
+                            question: "Ngọc Phú có nhớ điều mà Phương Anh ghét nhất là gì không?",
+                            choices: [
+                                { text: "Trời mưa bất chợt lúc đi chơi", correct: false },
+                                { text: "Sự giả dối, không giữ lời hứa", correct: true },
+                                { text: "Phải chờ đồ ăn giao quá lâu", correct: false },
+                                { text: "Điện thoại hết pin giữa chừng", correct: false }
+                            ],
+                            happyReply: "10 điểm tinh tế! Anh nhớ kỹ điều em ghét nhất và sẽ luôn thật lòng với em 🥰💖",
+                            angryReply: "Hứ! Không nhớ điều em ghét nhất là sự giả dối, không giữ lời hứa luôn à 😤💢"
+                        }
+                    },
+                    reward: { score: 120, memory: 8, romance: 8, bond: 12 }
+                },
+                {
+                    stageTitle: "Stage 9: Nỗi Sợ Lớn Nhất",
+                    photoUrl: "",
+                    byRole: {
+                        girl: {
+                            question: "Đố Phương Anh biết: Điều mà Ngọc Phú sợ nhất là gì?",
+                            choices: [
+                                { text: "Sợ bóng tối và ở một mình", correct: false },
+                                { text: "Sợ đi máy bay đường dài", correct: false },
+                                { text: "Không có sức khỏe", correct: true },
+                                { text: "Sợ trễ hẹn đi chơi", correct: false }
+                            ],
+                            happyReply: "Chuẩn luôn! Phải luôn giữ gìn sức khỏe thật tốt để còn đi cùng nhau thật lâu nhé 💖💪",
+                            angryReply: "Đoán trật rồi nè! Anh sợ nhất là không có sức khỏe để lo cho em và gia đình đó 😤💔"
+                        },
+                        boy: {
+                            question: "Đố Ngọc Phú biết: Điều mà Phương Anh sợ nhất là gì?",
+                            choices: [
+                                { text: "Sợ bóng tối và xem phim kinh dị", correct: false },
+                                { text: "Sợ đi lạc khi đi du lịch xa", correct: false },
+                                { text: "Sợ cảnh chia tay, sợ mọi thứ mất đi", correct: true },
+                                { text: "Sợ trễ hẹn vào những ngày bận rộn", correct: false }
+                            ],
+                            happyReply: "Anh hiểu em quá trời! Cảm ơn anh vì đã luôn mang lại cảm giác an toàn cho em 🥰💖",
+                            angryReply: "Sai rồi anh ơi! Em sợ nhất là cảnh chia tay, sợ mọi thứ mất đi đó, nhớ ôm em nhiều hơn nha 😤💔"
+                        }
+                    },
+                    reward: { score: 120, memory: 8, romance: 10, bond: 10 }
+                },
+                {
+                    stageTitle: "Stage 10: Ấn Tượng Lần Đầu Gặp Mặt",
+                    photoUrl: "",
+                    byRole: {
+                        girl: {
+                            question: "Câu cuối cực ngọt: Ấn tượng đầu tiên của Ngọc Phú về em trong buổi gặp 19/12/2025 là gì?",
+                            choices: [
+                                { text: "Mùi hương thơm", correct: true },
+                                { text: "Giọng nói siêu to", correct: false },
+                                { text: "Chiếc túi xách màu đỏ", correct: false },
+                                { text: "Đi trễ 15 phút", correct: false }
+                            ],
+                            happyReply: "Trúng phóc! Chính là mùi hương thơm của em khiến anh nhớ mãi từ hôm 19/12 tới giờ đó 🥰🌸",
+                            angryReply: "Hì sai rồi nha! Ấn tượng đầu tiên của anh về em chính là mùi hương thơm cực dễ chịu đó 🌸💖"
+                        },
+                        boy: {
+                            question: "Câu cuối ôn lại kỷ niệm: Ấn tượng đầu tiên khiến anh nhớ mãi về Phương Anh hôm 19/12/2025 là gì?",
+                            choices: [
+                                { text: "Mùi hương thơm", correct: true },
+                                { text: "Bộ váy màu xanh lá", correct: false },
+                                { text: "Món trà sữa em gọi", correct: false },
+                                { text: "Thời tiết hôm đó rất nóng", correct: false }
+                            ],
+                            happyReply: "Chuẩn không cần chỉnh! Mùi hương thơm hôm đầu gặp nhau đúng là khó quên thật sự 🥰🌸",
+                            angryReply: "Ơ kìa tự khai ấn tượng đầu tiên là mùi hương thơm mà lại bấm nhầm à 😆💢"
+                        }
+                    },
+                    reward: { score: 140, memory: 10, romance: 12, bond: 12 }
+                }
+            ],
+
+            finalLetter: {
+                title: "CONGRATULATIONS",
+                paragraphs: [
+                    "Cảm ơn vì đã luôn ở bên cạnh và cùng nhau đi qua từng chặng đường từ những tin nhắn đầu tiên ngày 20/07/2025, buổi hẹn đầy mùi hương thơm ngày 19/12, đêm Giáng sinh 25/12 cho tới ngày ra mắt 19/04/2026.",
+                    "Hành trình của Phương Anh và Ngọc Phú không phải lúc nào cũng toàn màu hồng, nhưng sau tất cả, sự quan tâm, biết lắng nghe và những câu chuyện về tương lai đã giúp hai đứa hiểu và thương nhau nhiều hơn.",
+                    "Hãy luôn giữ gìn sức khỏe thật tốt, thật lòng với nhau và nắm chặt tay nhau để không bao giờ phải lo sợ mất đi nhau nhé.",
+                    "💌 Lời nhắn riêng của Ngọc Phú gửi Phương Anh: \"Anh yêu em nhiều lắm, em cố gắng chờ anh nhé.\""
+                ],
+                signature: "— Phương Anh ❤ Ngọc Phú —"
+            }
+        };
+
+        /* ============================================================================
+           TRÌNH TẠO NHÂN VẬT CHIBI PIXEL ART CUTE (GIỐNG ẢNH MẪU)
+           ============================================================================ */
+        function getCharacterLevel(charCfg) {
+            const currentYear = new Date().getFullYear();
+            return charCfg.birthYear ? (currentYear - charCfg.birthYear) : (charCfg.level || 18);
         }
 
-        function hideError() {
-            errorBox.classList.add("hidden");
-            errorBox.textContent = "";
+        function getCharacterVisual(roleId, mood = "normal") {
+            const cfg = GAME_CONFIG.characters[roleId];
+            if (cfg.avatarUrl && cfg.avatarUrl.trim() !== "") {
+                return `<img src="${cfg.avatarUrl}" alt="${cfg.name}" onerror="this.outerHTML=buildPixelSpriteSVG('${roleId}','${mood}')">`;
+            }
+            return buildPixelSpriteSVG(roleId, mood);
         }
 
-        // Bắt sự kiện gửi biểu mẫu
-        form.addEventListener("submit", async (event) => {
-            event.preventDefault();
-            hideError();
+        function buildPixelSpriteSVG(roleId, mood = "normal") {
+            const isGirl = roleId === "girl";
+            const out = "#482a45";
+            const skin = "#ffe5d4";
+            const skinSh = "#f5cbb3";
+            const blush = "#ff9ebb";
 
-            // Lấy dữ liệu và kiểm tra 5 câu bắt buộc
-            const payload = {
-                chu_de: "🔒 Kết quả khảo sát bí mật - Ngọc Phú",
-                mau_yeu_thich: document.getElementById("q-color").value.trim(),
-                mon_an_ghet_nhat: document.getElementById("q-food").value.trim(),
-                chuyen_noi_mai_khong_het: document.getElementById("q-topic").value.trim(),
-                dieu_ghet_nhat: document.getElementById("q-hate").value.trim(),
-                dieu_so_nhat: document.getElementById("q-fear").value.trim(),
-                so_thich_dac_diem: document.getElementById("q-traits").value.trim() || "(Bỏ trống)",
-                an_tuong_lan_dau_19_12: document.getElementById("q-first-meet").value.trim() || "(Bỏ trống)",
-                loi_nhan_rieng: document.getElementById("q-note").value.trim() || "(Bỏ trống)",
-                thoi_gian_gui: new Date().toLocaleString("vi-VN")
-            };
+            const hairDark = isGirl ? "#3d2352" : "#222432";
+            const hairMid  = isGirl ? "#573473" : "#34374a";
+            const hairHi   = isGirl ? "#875ea8" : "#5c627d";
 
-            if (
-                !payload.mau_yeu_thich ||
-                !payload.mon_an_ghet_nhat ||
-                !payload.chuyen_noi_mai_khong_het ||
-                !payload.dieu_ghet_nhat ||
-                !payload.dieu_so_nhat
-            ) {
-                showError("Vui lòng điền đầy đủ 5 câu hỏi bắt buộc (có dấu *) trước khi gửi nhé!");
-                return;
+            let faceMarkup = `
+                <rect x="10" y="12" width="3" height="3" fill="#231326"/>
+                <rect x="10" y="12" width="1" height="1" fill="#ffffff"/>
+                <rect x="12" y="14" width="1" height="1" fill="#c084fc"/>
+
+                <rect x="19" y="12" width="3" height="3" fill="#231326"/>
+                <rect x="19" y="12" width="1" height="1" fill="#ffffff"/>
+                <rect x="21" y="14" width="1" height="1" fill="#c084fc"/>
+
+                <rect x="8" y="15" width="2" height="1" fill="${blush}"/>
+                <rect x="22" y="15" width="2" height="1" fill="${blush}"/>
+                <rect x="15" y="16" width="2" height="1" fill="#d9758d"/>
+            `;
+
+            if (mood === "happy") {
+                faceMarkup = `
+                    <rect x="10" y="13" width="1" height="1" fill="#231326"/>
+                    <rect x="11" y="12" width="1" height="1" fill="#231326"/>
+                    <rect x="12" y="13" width="1" height="1" fill="#231326"/>
+
+                    <rect x="19" y="13" width="1" height="1" fill="#231326"/>
+                    <rect x="20" y="12" width="1" height="1" fill="#231326"/>
+                    <rect x="21" y="13" width="1" height="1" fill="#231326"/>
+
+                    <rect x="8" y="14" width="3" height="2" fill="#ff8ab3"/>
+                    <rect x="21" y="14" width="3" height="2" fill="#ff8ab3"/>
+                    <rect x="14" y="16" width="4" height="1" fill="#ff4d7d"/>
+                    <rect x="15" y="17" width="2" height="1" fill="#ff7aa8"/>
+                    <rect x="26" y="3" width="1" height="3" fill="#ffca3a"/>
+                    <rect x="25" y="4" width="3" height="1" fill="#ffca3a"/>
+                `;
+            } else if (mood === "angry") {
+                faceMarkup = `
+                    <rect x="10" y="11" width="2" height="1" fill="#231326"/>
+                    <rect x="12" y="12" width="1" height="1" fill="#231326"/>
+                    <rect x="20" y="11" width="2" height="1" fill="#231326"/>
+                    <rect x="19" y="12" width="1" height="1" fill="#231326"/>
+
+                    <rect x="10" y="13" width="3" height="2" fill="#231326"/>
+                    <rect x="19" y="13" width="3" height="2" fill="#231326"/>
+                    <rect x="10" y="13" width="1" height="1" fill="#ffffff"/>
+                    <rect x="19" y="13" width="1" height="1" fill="#ffffff"/>
+
+                    <rect x="8" y="15" width="2" height="1" fill="#ff7aa8"/>
+                    <rect x="22" y="15" width="2" height="1" fill="#ff7aa8"/>
+                    <rect x="14" y="16" width="4" height="1" fill="#c92a4a"/>
+                    <rect x="25" y="4" width="1" height="3" fill="#ff3b5c"/>
+                    <rect x="24" y="5" width="3" height="1" fill="#ff3b5c"/>
+                `;
             }
 
-            // Khóa nút & hiện trạng thái đang gửi
-            submitBtn.disabled = true;
-            submitBtnText.textContent = "Đang gửi bảo mật...";
-            submitSpinner.classList.remove("hidden");
+            const hairMarkup = isGirl ? `
+                <rect x="8" y="2" width="16" height="2" fill="${out}"/>
+                <rect x="6" y="4" width="20" height="3" fill="${out}"/>
+                <rect x="5" y="7" width="22" height="9" fill="${out}"/>
+                <rect x="6" y="16" width="5" height="3" fill="${out}"/>
+                <rect x="21" y="16" width="5" height="3" fill="${out}"/>
+
+                <rect x="9" y="3" width="14" height="2" fill="${hairMid}"/>
+                <rect x="7" y="5" width="18" height="4" fill="${hairDark}"/>
+                <rect x="6" y="8" width="20" height="6" fill="${hairMid}"/>
+                <rect x="9" y="5" width="5" height="1" fill="${hairHi}"/>
+                <rect x="17" y="5" width="4" height="1" fill="${hairHi}"/>
+                <rect x="7" y="9" width="2" height="8" fill="${hairDark}"/>
+                <rect x="23" y="9" width="2" height="8" fill="${hairDark}"/>
+                <rect x="21" y="10" width="3" height="2" fill="#ff85b3"/>
+                <rect x="22" y="10" width="1" height="1" fill="#fff0f6"/>
+            ` : `
+                <rect x="9" y="2" width="14" height="2" fill="${out}"/>
+                <rect x="7" y="4" width="18" height="3" fill="${out}"/>
+                <rect x="6" y="7" width="20" height="7" fill="${out}"/>
+
+                <rect x="10" y="3" width="12" height="2" fill="${hairMid}"/>
+                <rect x="8" y="5" width="16" height="4" fill="${hairDark}"/>
+                <rect x="7" y="8" width="18" height="4" fill="${hairMid}"/>
+                <rect x="10" y="5" width="4" height="1" fill="${hairHi}"/>
+                <rect x="17" y="5" width="4" height="1" fill="${hairHi}"/>
+                <rect x="7" y="9" width="2" height="5" fill="${hairDark}"/>
+                <rect x="23" y="9" width="2" height="5" fill="${hairDark}"/>
+            `;
+
+            const bodyMarkup = isGirl ? `
+                <rect x="10" y="19" width="12" height="8" fill="${out}"/>
+                <rect x="9" y="21" width="14" height="6" fill="${out}"/>
+                <rect x="11" y="20" width="10" height="6" fill="#ffd6e7"/>
+                <rect x="10" y="21" width="2" height="5" fill="#ffbfd9"/>
+                <rect x="20" y="21" width="2" height="5" fill="#ffbfd9"/>
+                <rect x="14" y="20" width="4" height="1" fill="#ffffff"/>
+                <rect x="15" y="21" width="2" height="1" fill="#ff6b9e"/>
+                <rect x="9" y="26" width="2" height="2" fill="${skin}"/>
+                <rect x="21" y="26" width="2" height="2" fill="${skin}"/>
+                <rect x="10" y="26" width="12" height="4" fill="${out}"/>
+                <rect x="11" y="26" width="10" height="3" fill="#ffffff"/>
+                <rect x="11" y="28" width="10" height="1" fill="#f3e5f5"/>
+                <rect x="11" y="30" width="4" height="4" fill="${out}"/>
+                <rect x="17" y="30" width="4" height="4" fill="${out}"/>
+                <rect x="12" y="30" width="2" height="2" fill="${skin}"/>
+                <rect x="18" y="30" width="2" height="2" fill="${skin}"/>
+                <rect x="12" y="32" width="2" height="1" fill="#ffffff"/>
+                <rect x="18" y="32" width="2" height="1" fill="#ffffff"/>
+                <rect x="12" y="33" width="2" height="1" fill="#ff9ec4"/>
+                <rect x="18" y="33" width="2" height="1" fill="#ff9ec4"/>
+            ` : `
+                <rect x="10" y="19" width="12" height="10" fill="${out}"/>
+                <rect x="9" y="21" width="14" height="7" fill="${out}"/>
+                <rect x="11" y="20" width="10" height="8" fill="#4f353d"/>
+                <rect x="10" y="21" width="2" height="6" fill="#3c262d"/>
+                <rect x="20" y="21" width="2" height="6" fill="#3c262d"/>
+                <rect x="14" y="20" width="4" height="2" fill="#ffffff"/>
+                <rect x="15" y="23" width="2" height="1" fill="#d6b8c1"/>
+                <rect x="15" y="25" width="2" height="1" fill="#d6b8c1"/>
+                <rect x="9" y="27" width="2" height="2" fill="${skin}"/>
+                <rect x="21" y="27" width="2" height="2" fill="${skin}"/>
+                <rect x="11" y="29" width="4" height="5" fill="${out}"/>
+                <rect x="17" y="29" width="4" height="5" fill="${out}"/>
+                <rect x="12" y="29" width="2" height="3" fill="#2e2436"/>
+                <rect x="18" y="29" width="2" height="3" fill="#2e2436"/>
+                <rect x="12" y="32" width="2" height="2" fill="#6b4e63"/>
+                <rect x="18" y="32" width="2" height="2" fill="#6b4e63"/>
+            `;
+
+            return `
+                <svg viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                    <rect width="32" height="36" fill="${isGirl ? '#fff7fb' : '#f2f9ff'}"/>
+                    <rect x="10" y="34" width="12" height="1" fill="rgba(90,52,86,0.16)"/>
+                    ${hairMarkup}
+                    <rect x="9" y="9" width="14" height="10" fill="${out}"/>
+                    <rect x="9" y="9" width="14" height="9" fill="${skin}"/>
+                    <rect x="10" y="18" width="12" height="1" fill="${skinSh}"/>
+                    <rect x="9" y="8" width="14" height="2" fill="${hairDark}"/>
+                    <rect x="11" y="10" width="2" height="2" fill="${hairMid}"/>
+                    <rect x="15" y="10" width="3" height="1" fill="${hairDark}"/>
+                    <rect x="20" y="10" width="2" height="2" fill="${hairMid}"/>
+                    ${faceMarkup}
+                    <rect x="14" y="18" width="4" height="2" fill="${skinSh}"/>
+                    ${bodyMarkup}
+                </svg>
+            `;
+        }
+
+        /* ============================================================================
+           BỘ ÂM THANH 8-BIT CHIPTUNE (WEB AUDIO API)
+           ============================================================================ */
+        const SoundFX = (() => {
+            let ctx = null;
+            let muted = false;
+            let bgmTimer = null;
+            let noteIdx = 0;
+
+            const melody = [
+                523.25, 659.25, 783.99, 659.25,
+                587.33, 698.46, 880.00, 698.46,
+                523.25, 659.25, 783.99, 1046.5,
+                880.00, 783.99, 659.25, 587.33
+            ];
+
+            function ensureCtx() {
+                if (!ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) ctx = new AudioCtx();
+                }
+                if (ctx && ctx.state === "suspended") ctx.resume();
+            }
+
+            function playTone(freq, duration = 0.12, type = "square", vol = 0.05, delay = 0) {
+                if (muted) return;
+                ensureCtx();
+                if (!ctx) return;
+                const now = ctx.currentTime + delay;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(vol, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + duration + 0.01);
+            }
+
+            function startBGM() {
+                if (bgmTimer || muted) return;
+                ensureCtx();
+                bgmTimer = setInterval(() => {
+                    if (muted) return;
+                    const freq = melody[noteIdx % melody.length];
+                    playTone(freq, 0.16, "triangle", 0.045);
+                    if (noteIdx % 4 === 0) {
+                        playTone(freq / 2, 0.25, "square", 0.018);
+                    }
+                    noteIdx++;
+                }, 260);
+            }
+
+            function stopBGM() {
+                if (bgmTimer) {
+                    clearInterval(bgmTimer);
+                    bgmTimer = null;
+                }
+            }
+
+            return {
+                startBGM,
+                toggleMute() {
+                    muted = !muted;
+                    if (muted) stopBGM();
+                    else startBGM();
+                    return muted;
+                },
+                click() { playTone(660, 0.07, "square", 0.04); },
+                blip() { playTone(880, 0.03, "square", 0.018); },
+                happy() {
+                    playTone(523.25, 0.1, "square", 0.05, 0);
+                    playTone(659.25, 0.1, "square", 0.05, 0.09);
+                    playTone(783.99, 0.12, "square", 0.05, 0.18);
+                    playTone(1046.5, 0.22, "square", 0.055, 0.27);
+                },
+                angry() {
+                    playTone(260, 0.12, "sawtooth", 0.05, 0);
+                    playTone(200, 0.22, "sawtooth", 0.05, 0.12);
+                },
+                levelUp() {
+                    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+                        playTone(f, 0.16, "square", 0.05, i * 0.09);
+                    });
+                }
+            };
+        })();
+
+        /* ============================================================================
+           TRẠNG THÁI GAME & ĐIỀU HƯỚNG MÀN HÌNH
+           ============================================================================ */
+        const state = {
+            selectedRole: null,
+            partnerRole: null,
+            chapterIndex: 0,
+            score: 0,
+            correctCount: 0,
+            stats: { memory: 50, romance: 50, bond: 50 },
+            answeredCurrent: false,
+            typewriterTimer: null,
+            answerLog: [],          // Lưu chi tiết đáp án đã chọn ở từng chap
+            hasSentResult: false    // Đảm bảo mỗi lượt chơi chỉ gửi mail 1 lần
+        };
+
+        const screens = {
+            title: document.getElementById("screen-title"),
+            select: document.getElementById("screen-select"),
+            profile: document.getElementById("screen-profile"),
+            gameplay: document.getElementById("screen-gameplay"),
+            minigame: document.getElementById("screen-minigame"),
+            levelup: document.getElementById("screen-levelup"),
+            mail: document.getElementById("screen-mail"),
+            letter: document.getElementById("screen-letter"),
+            share: document.getElementById("screen-share")
+        };
+
+        function showScreen(key) {
+            Object.values(screens).forEach(el => el.classList.remove("active"));
+            screens[key].classList.add("active");
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById("toast-msg");
+            el.textContent = msg;
+            el.classList.add("show");
+            clearTimeout(el._t);
+            el._t = setTimeout(() => el.classList.remove("show"), 2600);
+        }
+
+        function initStaticUI() {
+            document.getElementById("ui-game-title").innerHTML = GAME_CONFIG.gameTitle.replace("\n", "<br>");
+            document.getElementById("ui-game-sub").textContent = GAME_CONFIG.gameSubtitle;
+
+            document.getElementById("select-name-girl").textContent = GAME_CONFIG.characters.girl.name;
+            document.getElementById("select-name-boy").textContent = GAME_CONFIG.characters.boy.name;
+            document.getElementById("select-avatar-girl").innerHTML = getCharacterVisual("girl", "normal");
+            document.getElementById("select-avatar-boy").innerHTML = getCharacterVisual("boy", "normal");
+        }
+
+        function openCharacterProfile(roleId) {
+            SoundFX.click();
+            state.selectedRole = roleId;
+            state.partnerRole = roleId === "girl" ? "boy" : "girl";
+            const charCfg = GAME_CONFIG.characters[roleId];
+
+            document.getElementById("profile-avatar").innerHTML = getCharacterVisual(roleId, "normal");
+            document.getElementById("profile-name").textContent = charCfg.name;
+            document.getElementById("profile-lv").textContent = `Lv.${getCharacterLevel(charCfg)}`;
+
+            const traitsEl = document.getElementById("profile-traits");
+            traitsEl.innerHTML = charCfg.traits.map(t => `<li>• ${t}</li>`).join("");
+
+            const statsEl = document.getElementById("profile-stats-preview");
+            const s = charCfg.baseStats;
+            statsEl.innerHTML = `
+                <div class="mini-stat-row">
+                    <span class="mini-stat-label">🧠 Trí nhớ</span>
+                    <div class="mini-stat-track"><div class="mini-stat-fill" style="width:${s.memory}%"></div></div>
+                </div>
+                <div class="mini-stat-row">
+                    <span class="mini-stat-label">💕 Lãng mạn</span>
+                    <div class="mini-stat-track"><div class="mini-stat-fill" style="width:${s.romance}%"></div></div>
+                </div>
+                <div class="mini-stat-row">
+                    <span class="mini-stat-label">🤝 Thấu hiểu</span>
+                    <div class="mini-stat-track"><div class="mini-stat-fill" style="width:${s.bond}%"></div></div>
+                </div>
+            `;
+
+            showScreen("profile");
+        }
+
+        /* ============================================================================
+           HỆ THỐNG GAMEPLAY CHÍNH
+           ============================================================================ */
+        function updateHUD() {
+            document.getElementById("hud-score").textContent = state.score;
+            document.getElementById("hud-memory").textContent = state.stats.memory;
+            document.getElementById("hud-romance").textContent = state.stats.romance;
+            document.getElementById("hud-bond").textContent = state.stats.bond;
+        }
+
+        function startGame() {
+            const playerCfg = GAME_CONFIG.characters[state.selectedRole];
+            const partnerCfg = GAME_CONFIG.characters[state.partnerRole];
+
+            state.chapterIndex = 0;
+            state.score = 0;
+            state.correctCount = 0;
+            state.stats = { ...playerCfg.baseStats };
+            state.answerLog = [];
+            state.hasSentResult = false;
+
+            document.getElementById("name-player").textContent = playerCfg.name;
+            document.getElementById("name-partner").textContent = partnerCfg.name;
+
+            updateHUD();
+            showScreen("gameplay");
+            loadChapter(0);
+        }
+
+        function typeDialogue(text) {
+            clearInterval(state.typewriterTimer);
+            const el = document.getElementById("dialogue-text");
+            el.textContent = "";
+            let idx = 0;
+            state.typewriterTimer = setInterval(() => {
+                idx++;
+                el.textContent = text.slice(0, idx);
+                if (idx % 3 === 0) SoundFX.blip();
+                if (idx >= text.length) {
+                    clearInterval(state.typewriterTimer);
+                }
+            }, 22);
+        }
+
+        function spawnEmotionIcons(isHappy) {
+            const pool = isHappy
+                ? ["💖", "🥰", "✨", "🎉", "💕"]
+                : ["💢", "😤", "💔", "😠", "⚡"];
+
+            for (let i = 0; i < 9; i++) {
+                const fx = document.createElement("div");
+                fx.className = "floating-fx";
+                fx.textContent = pool[Math.floor(Math.random() * pool.length)];
+                fx.style.left = `${14 + Math.random() * 72}vw`;
+                fx.style.top = `${28 + Math.random() * 38}vh`;
+                fx.style.animationDelay = `${i * 0.05}s`;
+                document.body.appendChild(fx);
+                setTimeout(() => fx.remove(), 1300);
+            }
+        }
+
+        function loadChapter(index) {
+            const chap = GAME_CONFIG.chapters[index];
+            const data = chap.byRole ? chap.byRole[state.selectedRole] : chap;
+            const partnerCfg = GAME_CONFIG.characters[state.partnerRole];
+            const total = GAME_CONFIG.chapters.length;
+
+            state.answeredCurrent = false;
+
+            document.getElementById("hud-chapter").textContent = chap.stageTitle;
+            document.getElementById("dialogue-progress").textContent = `${index + 1}/${total}`;
+            document.getElementById("dialogue-speaker-name").textContent = `${partnerCfg.name} hỏi:`;
+
+            const thumbBox = document.getElementById("memory-thumb");
+            const thumbImg = document.getElementById("memory-img");
+            if (chap.photoUrl && chap.photoUrl.trim() !== "") {
+                thumbImg.src = chap.photoUrl;
+                thumbBox.classList.add("has-photo");
+            } else {
+                thumbBox.classList.remove("has-photo");
+                thumbImg.src = "";
+            }
+
+            const slotPlayer = document.getElementById("slot-player");
+            const slotPartner = document.getElementById("slot-partner");
+            slotPlayer.classList.remove("happy", "angry");
+            slotPartner.classList.remove("happy", "angry");
+
+            document.getElementById("avatar-player").innerHTML = getCharacterVisual(state.selectedRole, "normal");
+            document.getElementById("avatar-partner").innerHTML = getCharacterVisual(state.partnerRole, "normal");
+
+            const bubblePlayer = document.getElementById("bubble-player");
+            const bubblePartner = document.getElementById("bubble-partner");
+            bubblePlayer.classList.remove("show");
+            bubblePartner.classList.remove("show");
+
+            const banner = document.getElementById("reaction-banner");
+            banner.className = "reaction-banner";
+            banner.textContent = "";
+
+            document.getElementById("next-row").classList.remove("show");
+
+            typeDialogue(data.question);
+
+            const grid = document.getElementById("choices-grid");
+            grid.innerHTML = "";
+            const labels = ["A", "B", "C", "D"];
+            const buttons = [];
+
+            data.choices.forEach((choice, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "choice-btn";
+                btn.innerHTML = `<span class="choice-badge">${labels[idx]}</span><span>${choice.text}</span>`;
+                btn.addEventListener("click", () => handleAnswer(choice, btn, buttons, data, chap.reward));
+                grid.appendChild(btn);
+                buttons.push({ btn, choice });
+            });
+        }
+
+        function handleAnswer(selectedChoice, selectedBtn, allButtons, data, reward) {
+            if (state.answeredCurrent) return;
+            state.answeredCurrent = true;
+            clearInterval(state.typewriterTimer);
+            document.getElementById("dialogue-text").textContent = data.question;
+
+            // Lưu lại lịch sử câu trả lời (đáp án đã chọn, đáp án đúng & kết quả đúng/sai)
+            const currentChap = GAME_CONFIG.chapters[state.chapterIndex];
+            const correctChoice = data.choices.find(c => c.correct);
+            state.answerLog.push({
+                stage: currentChap ? currentChap.stageTitle : `Chap ${state.chapterIndex + 1}`,
+                question: data.question,
+                chosen: selectedChoice.text,
+                correctAnswer: correctChoice ? correctChoice.text : "",
+                isCorrect: Boolean(selectedChoice.correct)
+            });
+
+            allButtons.forEach(({ btn, choice }) => {
+                btn.disabled = true;
+                if (choice.correct) btn.classList.add("is-correct");
+            });
+
+            const slotPlayer = document.getElementById("slot-player");
+            const slotPartner = document.getElementById("slot-partner");
+            const bubblePlayer = document.getElementById("bubble-player");
+            const bubblePartner = document.getElementById("bubble-partner");
+            const banner = document.getElementById("reaction-banner");
+
+            if (selectedChoice.correct) {
+                SoundFX.happy();
+                state.correctCount++;
+                state.score += reward.score;
+                state.stats.memory = Math.min(100, state.stats.memory + reward.memory);
+                state.stats.romance = Math.min(100, state.stats.romance + reward.romance);
+                state.stats.bond = Math.min(100, state.stats.bond + reward.bond);
+
+                slotPlayer.classList.add("happy");
+                slotPartner.classList.add("happy");
+                document.getElementById("avatar-player").innerHTML = getCharacterVisual(state.selectedRole, "happy");
+                document.getElementById("avatar-partner").innerHTML = getCharacterVisual(state.partnerRole, "happy");
+
+                bubblePlayer.textContent = "🥰";
+                bubblePartner.textContent = "💖";
+                bubblePlayer.classList.add("show");
+                bubblePartner.classList.add("show");
+
+                banner.className = "reaction-banner correct";
+                banner.textContent = `${data.happyReply} (+${reward.score} điểm)`;
+                spawnEmotionIcons(true);
+            } else {
+                SoundFX.angry();
+                selectedBtn.classList.add("is-wrong");
+                state.stats.bond = Math.max(10, state.stats.bond - 4);
+
+                slotPlayer.classList.add("angry");
+                slotPartner.classList.add("angry");
+                document.getElementById("avatar-player").innerHTML = getCharacterVisual(state.selectedRole, "angry");
+                document.getElementById("avatar-partner").innerHTML = getCharacterVisual(state.partnerRole, "angry");
+
+                bubblePlayer.textContent = "😅";
+                bubblePartner.textContent = "😤💢";
+                bubblePlayer.classList.add("show");
+                bubblePartner.classList.add("show");
+
+                banner.className = "reaction-banner wrong";
+                banner.textContent = data.angryReply;
+                spawnEmotionIcons(false);
+            }
+
+            updateHUD();
+            document.getElementById("next-row").classList.add("show");
+        }
+
+        /* ============================================================================
+           3 MINI-GAME TƯƠNG TÁC XEN KẼ GIỮA CÁC CHAP
+           ============================================================================ */
+        const MiniGameManager = (() => {
+            let activeCleanup = null;
+            let onDoneCallback = null;
+
+            const titleEl = document.getElementById("mg-title");
+            const timerEl = document.getElementById("mg-timer");
+            const scoreEl = document.getElementById("mg-score");
+            const contentEl = document.getElementById("mg-content");
+            const resultEl = document.getElementById("mg-result");
+            const resultEmoji = document.getElementById("mg-result-emoji");
+            const resultTitle = document.getElementById("mg-result-title");
+            const resultDesc = document.getElementById("mg-result-desc");
+            const continueBtn = document.getElementById("btn-mg-continue");
+
+            continueBtn.addEventListener("click", () => {
+                SoundFX.click();
+                resultEl.classList.remove("show");
+                if (typeof onDoneCallback === "function") {
+                    const cb = onDoneCallback;
+                    onDoneCallback = null;
+                    cb();
+                }
+            });
+
+            function finishMiniGame(emoji, title, desc, bonusScore, statDelta) {
+                if (activeCleanup) {
+                    activeCleanup();
+                    activeCleanup = null;
+                }
+                SoundFX.levelUp();
+                state.score += bonusScore;
+                state.stats.memory = Math.min(100, state.stats.memory + (statDelta.memory || 0));
+                state.stats.romance = Math.min(100, state.stats.romance + (statDelta.romance || 0));
+                state.stats.bond = Math.min(100, state.stats.bond + (statDelta.bond || 0));
+                updateHUD();
+
+                resultEmoji.textContent = emoji;
+                resultTitle.textContent = title;
+                resultDesc.textContent = `${desc} (+${bonusScore} điểm thưởng!)`;
+                resultEl.classList.add("show");
+            }
+
+            function startCatchHearts(onComplete) {
+                onDoneCallback = onComplete;
+                resultEl.classList.remove("show");
+                showScreen("minigame");
+
+                titleEl.textContent = "🎮 Mini Game 1: Hứng Tim Yêu Thương";
+                let timeLeft = 14;
+                let mgScore = 0;
+                timerEl.textContent = `⏱ ${timeLeft}s`;
+                scoreEl.textContent = `⭐ 0`;
+
+                contentEl.innerHTML = `
+                    <div class="catch-touch-hint">Kéo ngón tay / chuột trái-phải để hứng 💖 ⭐ và né 🌧️</div>
+                    <canvas id="catch-canvas"></canvas>
+                `;
+
+                const canvas = document.getElementById("catch-canvas");
+                const ctx = canvas.getContext("2d");
+                const rect = canvas.getBoundingClientRect();
+                canvas.width = Math.max(480, Math.floor(rect.width));
+                canvas.height = Math.max(240, Math.floor(rect.height));
+
+                let playerX = canvas.width / 2;
+                const playerW = 54;
+                const playerY = canvas.height - 46;
+                const items = [];
+                let spawnTick = 0;
+                let rafId = null;
+                let running = true;
+
+                const keys = { left: false, right: false };
+                const onKeyDown = (e) => {
+                    if (e.key === "ArrowLeft" || e.key === "a") keys.left = true;
+                    if (e.key === "ArrowRight" || e.key === "d") keys.right = true;
+                };
+                const onKeyUp = (e) => {
+                    if (e.key === "ArrowLeft" || e.key === "a") keys.left = false;
+                    if (e.key === "ArrowRight" || e.key === "d") keys.right = false;
+                };
+                const movePointer = (clientX) => {
+                    const r = canvas.getBoundingClientRect();
+                    const rel = (clientX - r.left) / r.width;
+                    playerX = Math.max(playerW / 2, Math.min(canvas.width - playerW / 2, rel * canvas.width));
+                };
+                const onMouseMove = (e) => movePointer(e.clientX);
+                const onTouchMove = (e) => {
+                    if (e.touches[0]) movePointer(e.touches[0].clientX);
+                };
+
+                window.addEventListener("keydown", onKeyDown);
+                window.addEventListener("keyup", onKeyUp);
+                canvas.addEventListener("mousemove", onMouseMove);
+                canvas.addEventListener("touchmove", onTouchMove, { passive: true });
+                canvas.addEventListener("touchstart", onTouchMove, { passive: true });
+
+                const countdownId = setInterval(() => {
+                    timeLeft--;
+                    timerEl.textContent = `⏱ ${timeLeft}s`;
+                    if (timeLeft <= 0) {
+                        running = false;
+                        const bonus = Math.max(30, mgScore);
+                        finishMiniGame(
+                            "💖",
+                            "HỨNG TIM THÀNH CÔNG!",
+                            `Bạn đã hứng được ${mgScore} điểm tim ngọt ngào`,
+                            bonus,
+                            { romance: 8, bond: 5 }
+                        );
+                    }
+                }, 1000);
+
+                function loop() {
+                    if (!running) return;
+                    rafId = requestAnimationFrame(loop);
+
+                    if (keys.left) playerX = Math.max(playerW / 2, playerX - 7);
+                    if (keys.right) playerX = Math.min(canvas.width - playerW / 2, playerX + 7);
+
+                    spawnTick++;
+                    if (spawnTick % 22 === 0) {
+                        const rand = Math.random();
+                        const type = rand < 0.62 ? "heart" : rand < 0.82 ? "star" : "rain";
+                        items.push({
+                            x: 24 + Math.random() * (canvas.width - 48),
+                            y: -16,
+                            vy: 2.6 + Math.random() * 2.2,
+                            type
+                        });
+                    }
+
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                    ctx.fillStyle = "#ff77a8";
+                    ctx.strokeStyle = "#5a3456";
+                    ctx.lineWidth = 3;
+                    ctx.fillRect(playerX - playerW / 2, playerY, playerW, 28);
+                    ctx.strokeRect(playerX - playerW / 2, playerY, playerW, 28);
+                    ctx.fillStyle = "#ffffff";
+                    ctx.font = "bold 18px sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.fillText(state.selectedRole === "girl" ? "👧" : "👦", playerX, playerY + 20);
+
+                    ctx.font = "24px sans-serif";
+                    for (let i = items.length - 1; i >= 0; i--) {
+                        const it = items[i];
+                        it.y += it.vy;
+                        const emoji = it.type === "heart" ? "💖" : it.type === "star" ? "⭐" : "🌧️";
+                        ctx.fillText(emoji, it.x, it.y);
+
+                        if (Math.abs(it.x - playerX) < playerW * 0.62 && it.y >= playerY - 6 && it.y <= playerY + 26) {
+                            if (it.type === "heart") {
+                                mgScore += 15;
+                                SoundFX.blip();
+                            } else if (it.type === "star") {
+                                mgScore += 30;
+                                SoundFX.happy();
+                            } else {
+                                mgScore = Math.max(0, mgScore - 10);
+                                SoundFX.angry();
+                            }
+                            scoreEl.textContent = `⭐ ${mgScore}`;
+                            items.splice(i, 1);
+                            continue;
+                        }
+                        if (it.y > canvas.height + 24) items.splice(i, 1);
+                    }
+                }
+                loop();
+
+                activeCleanup = () => {
+                    running = false;
+                    clearInterval(countdownId);
+                    cancelAnimationFrame(rafId);
+                    window.removeEventListener("keydown", onKeyDown);
+                    window.removeEventListener("keyup", onKeyUp);
+                    canvas.removeEventListener("mousemove", onMouseMove);
+                    canvas.removeEventListener("touchmove", onTouchMove);
+                    canvas.removeEventListener("touchstart", onTouchMove);
+                };
+            }
+
+            function startMemoryMatch(onComplete) {
+                onDoneCallback = onComplete;
+                resultEl.classList.remove("show");
+                showScreen("minigame");
+
+                titleEl.textContent = "🎮 Mini Game 2: Lật Thẻ Kỷ Niệm";
+                let moves = 0;
+                let matchedPairs = 0;
+                timerEl.textContent = `🃏 0/4 cặp`;
+                scoreEl.textContent = `Lượt: 0`;
+
+                const pairDefs = [
+                    { id: "chat", icon: "💌", label: "20/07" },
+                    { id: "date", icon: "🎡", label: "19/12" },
+                    { id: "noel", icon: "🎄", label: "25/12" },
+                    { id: "home", icon: "🏠", label: "19/04" }
+                ];
+                const deck = [...pairDefs, ...pairDefs].sort(() => Math.random() - 0.5);
+
+                contentEl.innerHTML = `<div class="memory-grid" id="mg-mem-grid"></div>`;
+                const grid = document.getElementById("mg-mem-grid");
+
+                let firstCard = null;
+                let lockBoard = false;
+
+                deck.forEach((item) => {
+                    const card = document.createElement("button");
+                    card.className = "mem-card";
+                    card.innerHTML = `<span>❓</span>`;
+                    card.addEventListener("click", () => {
+                        if (lockBoard || card.classList.contains("flipped") || card.classList.contains("matched")) return;
+                        SoundFX.click();
+                        card.classList.add("flipped");
+                        card.innerHTML = `<span>${item.icon}</span><span class="mem-card-label">${item.label}</span>`;
+
+                        if (!firstCard) {
+                            firstCard = { card, item };
+                            return;
+                        }
+
+                        moves++;
+                        scoreEl.textContent = `Lượt: ${moves}`;
+
+                        if (firstCard.item.id === item.id) {
+                            SoundFX.happy();
+                            card.classList.add("matched");
+                            firstCard.card.classList.add("matched");
+                            matchedPairs++;
+                            timerEl.textContent = `🃏 ${matchedPairs}/4 cặp`;
+                            firstCard = null;
+
+                            if (matchedPairs === 4) {
+                                const bonus = Math.max(50, 140 - moves * 8);
+                                setTimeout(() => {
+                                    finishMiniGame(
+                                        "🧠",
+                                        "TRÍ NHỚ SIÊU ĐỈNH!",
+                                        `Ghép đủ 4 mốc kỷ niệm chỉ trong ${moves} lượt`,
+                                        bonus,
+                                        { memory: 10, bond: 6 }
+                                    );
+                                }, 420);
+                            }
+                        } else {
+                            lockBoard = true;
+                            const prev = firstCard.card;
+                            firstCard = null;
+                            setTimeout(() => {
+                                prev.classList.remove("flipped");
+                                prev.innerHTML = `<span>❓</span>`;
+                                card.classList.remove("flipped");
+                                card.innerHTML = `<span>❓</span>`;
+                                lockBoard = false;
+                            }, 620);
+                        }
+                    });
+                    grid.appendChild(card);
+                });
+
+                activeCleanup = null;
+            }
+
+            function startLoveCharge(onComplete) {
+                onDoneCallback = onComplete;
+                resultEl.classList.remove("show");
+                showScreen("minigame");
+
+                titleEl.textContent = "🎮 Mini Game 3: Bơm Đầy Nhịp Tim";
+                let timeLeft = 8;
+                let progress = 0;
+                timerEl.textContent = `⏱ ${timeLeft}s`;
+                scoreEl.textContent = `❤️ 0%`;
+
+                contentEl.innerHTML = `
+                    <div class="charge-wrap">
+                        <div class="charge-actors">
+                            <div class="charge-chibi" id="charge-girl">${getCharacterVisual("girl", "normal")}</div>
+                            <div style="font-size:2rem;animation:heartBeat 0.8s infinite;">💖</div>
+                            <div class="charge-chibi" id="charge-boy">${getCharacterVisual("boy", "normal")}</div>
+                        </div>
+                        <div class="charge-meter-track">
+                            <div class="charge-meter-fill" id="charge-fill"></div>
+                        </div>
+                        <button class="charge-heart-btn" id="btn-charge-tap">💖 CHẠM LIÊN TỤC! 💖</button>
+                    </div>
+                `;
+
+                const fillEl = document.getElementById("charge-fill");
+                const tapBtn = document.getElementById("btn-charge-tap");
+                let finished = false;
+
+                const doTap = () => {
+                    if (finished) return;
+                    SoundFX.blip();
+                    progress = Math.min(100, progress + 7);
+                    fillEl.style.width = `${progress}%`;
+                    scoreEl.textContent = `❤️ ${progress}%`;
+                    spawnEmotionIcons(true);
+
+                    if (progress >= 100) {
+                        finished = true;
+                        document.getElementById("charge-girl").innerHTML = getCharacterVisual("girl", "happy");
+                        document.getElementById("charge-boy").innerHTML = getCharacterVisual("boy", "happy");
+                        finishMiniGame(
+                            "💘",
+                            "NHỊP TIM ĐẦY 100%!",
+                            "Phương Anh & Ngọc Phú đã sẵn sàng lên cấp tình yêu!",
+                            120,
+                            { romance: 10, bond: 10 }
+                        );
+                    }
+                };
+
+                tapBtn.addEventListener("click", doTap);
+                const onSpace = (e) => {
+                    if (e.code === "Space") {
+                        e.preventDefault();
+                        doTap();
+                    }
+                };
+                window.addEventListener("keydown", onSpace);
+
+                const countdownId = setInterval(() => {
+                    if (finished) return;
+                    timeLeft--;
+                    timerEl.textContent = `⏱ ${timeLeft}s`;
+                    if (timeLeft <= 0) {
+                        finished = true;
+                        const bonus = Math.max(40, progress);
+                        finishMiniGame(
+                            "💕",
+                            "HOÀN THÀNH NẠP TIM!",
+                            `Bạn đã nạp được ${progress}% năng lượng yêu thương`,
+                            bonus,
+                            { romance: 6, bond: 6 }
+                        );
+                    }
+                }, 1000);
+
+                activeCleanup = () => {
+                    finished = true;
+                    clearInterval(countdownId);
+                    window.removeEventListener("keydown", onSpace);
+                };
+            }
+
+            return { startCatchHearts, startMemoryMatch, startLoveCharge };
+        })();
+
+        /* ============================================================================
+           GỬI NGẦM KẾT QUẢ CHƠI & CHI TIẾT TỪNG CÂU TRẢ LỜI VỀ MAIL QUA FORMSPREE
+           ============================================================================ */
+        function getRankTitle() {
+            const total = GAME_CONFIG.chapters.length;
+            const ratio = total > 0 ? state.correctCount / total : 0;
+            if (ratio >= 0.9) return "👑 Tri Kỷ Hoàn Hảo";
+            if (ratio >= 0.7) return "💖 Cặp Đôi Siêu Ăn Ý";
+            if (ratio >= 0.5) return "🌸 Đang Hiểu Nhau Dần";
+            return "🐣 Cần Hẹn Hò Thêm Nha";
+        }
+
+        async function sendGameResultToOwner() {
+            const endpoint = GAME_CONFIG.formspreeEndpoint;
+            if (state.hasSentResult || !endpoint || endpoint.trim() === "") return;
+            state.hasSentResult = true;
+
+            const playerCfg = GAME_CONFIG.characters[state.selectedRole];
+            const partnerCfg = GAME_CONFIG.characters[state.partnerRole];
+            const total = GAME_CONFIG.chapters.length;
+
+            // Trình bày rõ từng câu đã chọn đáp án nào, đúng hay sai
+            const detailLines = state.answerLog.map((item, idx) => {
+                const status = item.isCorrect ? "ĐÚNG ✅" : "SAI ❌";
+                const correctNote = item.isCorrect ? "" : ` (Đáp án đúng: ${item.correctAnswer})`;
+                return `${idx + 1}. [${status}] ${item.stage}\n   - Câu hỏi: ${item.question}\n   - Đã chọn: ${item.chosen}${correctNote}`;
+            }).join("\n\n");
+
+            const payload = {
+                chu_de: `🎮 Kết quả chơi Our Love Level Up - ${playerCfg.name}`,
+                nhan_vat_nhap_vai: `${playerCfg.name} (chơi cùng ${partnerCfg.name})`,
+                tong_diem: `${state.score} điểm`,
+                ket_qua_dung_sai: `${state.correctCount}/${total} câu đúng`,
+                danh_hieu: getRankTitle(),
+                chi_so_cuoi: `Trí nhớ: ${state.stats.memory} | Lãng mạn: ${state.stats.romance} | Thấu hiểu: ${state.stats.bond}`,
+                chi_tiet_tung_cau: detailLines || "(Không có dữ liệu câu trả lời)",
+                thoi_gian_hoan_thanh: new Date().toLocaleString("vi-VN")
+            };
 
             try {
-                const response = await fetch(FORMSPREE_ENDPOINT, {
+                await fetch(endpoint, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
@@ -273,23 +2754,259 @@
                     },
                     body: JSON.stringify(payload)
                 });
-
-                if (!response.ok) {
-                    throw new Error("Formspree từ chối yêu cầu");
-                }
-
-                // Xóa sạch toàn bộ dữ liệu trên form và ẩn đi để Phương Anh không xem lại được
-                form.reset();
-                surveyCard.classList.add("hidden");
-                successCard.classList.remove("hidden");
-                window.scrollTo({ top: 0, behavior: "smooth" });
             } catch (err) {
-                showError("Không gửi được kết quả lúc này (kiểm tra kết nối mạng hoặc tắt chặn quảng cáo rồi thử lại nhé).");
-                submitBtn.disabled = false;
-                submitBtnText.textContent = "Gửi Câu Trả Lời";
-                submitSpinner.classList.add("hidden");
+                // Gửi ngầm thất bại không làm gián đoạn trải nghiệm người chơi
+                console.warn("Không gửi được kết quả về Formspree:", err);
+            }
+        }
+
+        function showLevelUp() {
+            SoundFX.levelUp();
+            const total = GAME_CONFIG.chapters.length;
+            const charCfg = GAME_CONFIG.characters[state.selectedRole];
+            document.getElementById("levelup-summary").innerHTML = `
+                ${charCfg.name} đạt <strong>${state.score} điểm</strong> (${state.correctCount}/${total} câu đúng) • ${getRankTitle()}
+            `;
+            sendGameResultToOwner();
+            showScreen("levelup");
+        }
+
+        function openFinalLetter() {
+            SoundFX.click();
+            const letter = GAME_CONFIG.finalLetter;
+            document.getElementById("letter-title").textContent = letter.title;
+            document.getElementById("letter-body").innerHTML = letter.paragraphs
+                .map(p => `<p>${p}</p>`)
+                .join("");
+            document.getElementById("letter-sign").textContent = letter.signature;
+            showScreen("letter");
+        }
+
+        function openShareScreen() {
+            SoundFX.click();
+            const charCfg = GAME_CONFIG.characters[state.selectedRole];
+            const partnerCfg = GAME_CONFIG.characters[state.partnerRole];
+            const total = GAME_CONFIG.chapters.length;
+
+            document.getElementById("share-avatar").innerHTML = getCharacterVisual(state.selectedRole, "happy");
+            document.getElementById("share-rank").textContent = getRankTitle();
+            document.getElementById("share-score-text").textContent = `${state.score} ĐIỂM`;
+            document.getElementById("share-meta").textContent =
+                `Người chơi: ${charCfg.name} & ${partnerCfg.name} • Đúng ${state.correctCount}/${total} chap`;
+
+            document.getElementById("share-stats-grid").innerHTML = `
+                <div class="share-stat-box">🧠 Trí nhớ<span>${state.stats.memory}</span></div>
+                <div class="share-stat-box">💕 Lãng mạn<span>${state.stats.romance}</span></div>
+                <div class="share-stat-box">🤝 Thấu hiểu<span>${state.stats.bond}</span></div>
+            `;
+
+            showScreen("share");
+        }
+
+        function downloadShareCardPNG() {
+            SoundFX.click();
+            const canvas = document.getElementById("share-export-canvas");
+            const ctx = canvas.getContext("2d");
+            const W = canvas.width;
+            const H = canvas.height;
+            const charCfg = GAME_CONFIG.characters[state.selectedRole];
+            const partnerCfg = GAME_CONFIG.characters[state.partnerRole];
+            const total = GAME_CONFIG.chapters.length;
+
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+            bgGrad.addColorStop(0, "#85c2ff");
+            bgGrad.addColorStop(0.55, "#f7c4dc");
+            bgGrad.addColorStop(1, "#ffe5f0");
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            ctx.fillStyle = "#fff9f2";
+            ctx.strokeStyle = "#5a3456";
+            ctx.lineWidth = 10;
+            ctx.fillRect(46, 42, W - 92, H - 84);
+            ctx.strokeRect(46, 42, W - 92, H - 84);
+
+            ctx.strokeStyle = "#ffb8d4";
+            ctx.lineWidth = 6;
+            ctx.strokeRect(60, 56, W - 120, H - 112);
+
+            ctx.fillStyle = "#d94b7d";
+            ctx.font = "bold 34px 'Chakra Petch', sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("OUR LOVE LEVEL UP - BẢNG THÀNH TÍCH", W / 2, 118);
+
+            ctx.fillStyle = "#5a3456";
+            ctx.font = "bold 26px 'Chakra Petch', sans-serif";
+            ctx.fillText(getRankTitle(), W / 2, 166);
+
+            ctx.fillStyle = "#ff4f8b";
+            ctx.font = "bold 62px 'Chakra Petch', sans-serif";
+            ctx.fillText(`${state.score} ĐIỂM`, W / 2, 245);
+
+            ctx.fillStyle = "#432440";
+            ctx.font = "bold 24px 'Chakra Petch', sans-serif";
+            ctx.fillText(
+                `Nhân vật: ${charCfg.name} (cùng ${partnerCfg.name}) • Trả lời đúng: ${state.correctCount}/${total} chap`,
+                W / 2,
+                298
+            );
+
+            const statItems = [
+                { label: "TRÍ NHỚ", val: state.stats.memory, x: 195 },
+                { label: "LÃNG MẠN", val: state.stats.romance, x: 450 },
+                { label: "THẤU HIỂU", val: state.stats.bond, x: 705 }
+            ];
+
+            statItems.forEach(item => {
+                ctx.fillStyle = "#ffe6f2";
+                ctx.strokeStyle = "#5a3456";
+                ctx.lineWidth = 4;
+                ctx.fillRect(item.x - 105, 330, 210, 82);
+                ctx.strokeRect(item.x - 105, 330, 210, 82);
+
+                ctx.fillStyle = "#5a3456";
+                ctx.font = "bold 18px 'Chakra Petch', sans-serif";
+                ctx.fillText(item.label, item.x, 362);
+
+                ctx.fillStyle = "#d94b7d";
+                ctx.font = "bold 32px 'Chakra Petch', sans-serif";
+                ctx.fillText(`${item.val}/100`, item.x, 398);
+            });
+
+            ctx.fillStyle = "#8a5a82";
+            ctx.font = "600 18px 'Chakra Petch', sans-serif";
+            ctx.fillText(GAME_CONFIG.gameSubtitle + " 💖", W / 2, 444);
+
+            const link = document.createElement("a");
+            link.download = `OurLoveLevelUp_${charCfg.name}_${state.score}pts.png`;
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+            showToast("📸 Đã tải ảnh bảng điểm về máy!");
+        }
+
+        function copyShareText() {
+            SoundFX.click();
+            const charCfg = GAME_CONFIG.characters[state.selectedRole];
+            const partnerCfg = GAME_CONFIG.characters[state.partnerRole];
+            const total = GAME_CONFIG.chapters.length;
+
+            const shareText =
+                `💖 OUR LOVE LEVEL UP 💖\n` +
+                `👤 Vai diễn: ${charCfg.name} (cùng ${partnerCfg.name})\n` +
+                `⭐ Điểm số: ${state.score} điểm (${state.correctCount}/${total} chap đúng)\n` +
+                `🏆 Danh hiệu: ${getRankTitle()}\n` +
+                `📊 Chỉ số: 🧠 Trí nhớ ${state.stats.memory} | 💕 Lãng mạn ${state.stats.romance} | 🤝 Thấu hiểu ${state.stats.bond}`;
+
+            const tempArea = document.createElement("textarea");
+            tempArea.value = shareText;
+            tempArea.style.position = "fixed";
+            tempArea.style.left = "-9999px";
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            try {
+                document.execCommand("copy");
+                showToast("📋 Đã sao chép kết quả! Dán gửi khoe ngay nhé 💖");
+            } catch (err) {
+                showToast("Không sao chép được, bạn thử tải ảnh nhé!");
+            }
+            document.body.removeChild(tempArea);
+        }
+
+        /* ============================================================================
+           GẮN SỰ KIỆN NÚT BẤM
+           ============================================================================ */
+        document.getElementById("btn-start").addEventListener("click", () => {
+            SoundFX.click();
+            SoundFX.startBGM();
+            showScreen("select");
+        });
+
+        document.getElementById("card-girl").addEventListener("click", () => openCharacterProfile("girl"));
+        document.getElementById("card-boy").addEventListener("click", () => openCharacterProfile("boy"));
+
+        document.getElementById("btn-back-title").addEventListener("click", () => {
+            SoundFX.click();
+            showScreen("title");
+        });
+
+        document.getElementById("btn-back-select").addEventListener("click", () => {
+            SoundFX.click();
+            showScreen("select");
+        });
+
+        document.getElementById("btn-confirm-char").addEventListener("click", () => {
+            SoundFX.click();
+            startGame();
+        });
+
+        document.getElementById("btn-next-chap").addEventListener("click", () => {
+            SoundFX.click();
+            const currentIdx = state.chapterIndex;
+
+            if (currentIdx === 1) {
+                MiniGameManager.startCatchHearts(() => {
+                    state.chapterIndex++;
+                    showScreen("gameplay");
+                    loadChapter(state.chapterIndex);
+                });
+            } else if (currentIdx === 3) {
+                MiniGameManager.startMemoryMatch(() => {
+                    state.chapterIndex++;
+                    showScreen("gameplay");
+                    loadChapter(state.chapterIndex);
+                });
+            } else if (currentIdx === GAME_CONFIG.chapters.length - 1) {
+                MiniGameManager.startLoveCharge(() => {
+                    showLevelUp();
+                });
+            } else {
+                state.chapterIndex++;
+                loadChapter(state.chapterIndex);
             }
         });
+
+        document.getElementById("btn-to-mail").addEventListener("click", () => {
+            SoundFX.click();
+            showScreen("mail");
+        });
+
+        document.getElementById("btn-open-mail").addEventListener("click", openFinalLetter);
+        document.getElementById("btn-go-share").addEventListener("click", openShareScreen);
+        document.getElementById("btn-back-letter").addEventListener("click", () => {
+            SoundFX.click();
+            showScreen("letter");
+        });
+
+        document.getElementById("btn-download-card").addEventListener("click", downloadShareCardPNG);
+        document.getElementById("btn-copy-share").addEventListener("click", copyShareText);
+
+        document.getElementById("btn-replay-1").addEventListener("click", () => {
+            SoundFX.click();
+            showScreen("select");
+        });
+        document.getElementById("btn-replay-2").addEventListener("click", () => {
+            SoundFX.click();
+            showScreen("select");
+        });
+
+        document.getElementById("btn-music").addEventListener("click", (e) => {
+            const isMuted = SoundFX.toggleMute();
+            e.currentTarget.textContent = isMuted ? "🔇 Tắt" : "🔊 Nhạc";
+        });
+
+        document.getElementById("btn-fullscreen").addEventListener("click", () => {
+            SoundFX.click();
+            const docEl = document.documentElement;
+            if (!document.fullscreenElement) {
+                if (docEl.requestFullscreen) docEl.requestFullscreen().catch(() => {});
+            } else {
+                if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+            }
+        });
+
+        window.onload = function () {
+            initStaticUI();
+        };
     </script>
 </body>
 </html>
