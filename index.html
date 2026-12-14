@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu Khảo Sát Nhanh - Ngọc Phú</title>
+    <!-- Font Inter hiện đại, dễ đọc trên mọi thiết bị -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Khung chứa trung tâm -->
+    <main class="w-full max-w-2xl mx-auto px-4 py-8 sm:py-12">
+
+        <!-- Thẻ Khảo Sát Chính -->
+        <section id="survey-card" class="bg-white/95 text-slate-800 rounded-3xl shadow-2xl shadow-black/40 border border-white/20 overflow-hidden">
+            <!-- Phần đầu thẻ -->
+            <div class="bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500 px-6 py-7 sm:px-8 text-white">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold tracking-wide uppercase mb-3">
+                    <span>🔒</span>
+                    <span>Khảo sát riêng tư • Chỉ mất 2 phút</span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                    Đôi Điều Về Ngọc Phú
+                </h1>
+                <p class="mt-2 text-sm sm:text-base text-indigo-100 leading-relaxed">
+                    Điền nhanh vài câu hỏi ngắn bên dưới nhé. Câu trả lời sẽ được gửi trực tiếp về hệ thống riêng và không hiển thị lại trên màn hình.
+                </p>
+            </div>
+
+            <!-- Biểu mẫu khảo sát -->
+            <form id="secret-survey-form" class="p-6 sm:p-8 space-y-6" novalidate>
+
+                <!-- Khu vực báo lỗi nội tuyến (không dùng alert) -->
+                <div id="form-error-box" class="hidden rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 text-sm font-medium text-rose-700">
+                </div>
+
+                <!-- Câu 1 -->
+                <div class="space-y-2">
+                    <label for="q-color" class="block text-sm sm:text-base font-bold text-slate-800">
+                        1. Màu sắc mà anh thích nhất là màu gì? <span class="text-rose-500">*</span>
+                    </label>
+                    <input
+                        id="q-color"
+                        name="mau_yeu_thich"
+                        type="text"
+                        required
+                        placeholder="Ví dụ: Đen - Trắng, Xanh dương..."
+                        class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition"
+                    >
+                </div>
+
+                <!-- Câu 2 -->
+                <div class="space-y-2">
+                    <label for="q-food" class="block text-sm sm:text-base font-bold text-slate-800">
+                        2. Món ăn nào mà anh ghét nhất (nhìn là muốn né)? <span class="text-rose-500">*</span>
+                    </label>
+                    <input
+                        id="q-food"
+                        name="mon_an_ghet_nhat"
+                        type="text"
+                        required
+                        placeholder="Ví dụ: Hành lá, mướp đắng, hải sản..."
+                        class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition"
+                    >
+                </div>
+
+                <!-- Câu 3 -->
+                <div class="space-y-2">
+                    <label for="q-topic" class="block text-sm sm:text-base font-bold text-slate-800">
+                        3. Câu chuyện nào anh thấy hai đứa nói mãi không hết (hoặc điều thích làm cùng nhau nhất)? <span class="text-rose-500">*</span>
+                    </label>
+                    <textarea
+                        id="q-topic"
+                        name="chuyen_noi_mai_khong_het"
+                        rows="2"
+                        required
+                        placeholder="Chia sẻ ngắn gọn điều hai đứa hay nói hoặc làm cùng nhau nhất..."
+                        class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition resize-none"
+                    ></textarea>
+                </div>
+
+                <!-- Câu 4 -->
+                <div class="space-y-2">
+                    <label for="q-hate" class="block text-sm sm:text-base font-bold text-slate-800">
+                        4. Trong tình cảm, điều mà anh ghét nhất là gì? <span class="text-rose-500">*</span>
+                    </label>
+                    <input
+                        id="q-hate"
+                        name="dieu_ghet_nhat"
+                        type="text"
+                        required
+                        placeholder="Ví dụ: Sự im lặng, nói dối, không tôn trọng nhau..."
+                        class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition"
+                    >
+                </div>
+
+                <!-- Câu 5 -->
+                <div class="space-y-2">
+                    <label for="q-fear" class="block text-sm sm:text-base font-bold text-slate-800">
+                        5. Điều mà anh sợ nhất là gì? <span class="text-rose-500">*</span>
+                    </label>
+                    <input
+                        id="q-fear"
+                        name="dieu_so_nhat"
+                        type="text"
+                        required
+                        placeholder="Chia sẻ thật lòng nỗi sợ lớn nhất của anh..."
+                        class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition"
+                    >
+                </div>
+
+                <hr class="border-slate-200">
+
+                <!-- Câu 6 -->
+                <div class="space-y-2">
+                    <label for="q-traits" class="block text-sm sm:text-base font-bold text-slate-800">
+                        6. 3 – 4 đặc điểm / sở thích nổi bật của anh
+                    </label>
+                    <input
+                        id="q-traits"
+                        name="so_thich_dac_diem"
+                        type="text"
+                        placeholder="Ví dụ: Thích cafe, chơi thể thao, nấu ăn, nghe nhạc..."
+                        class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition"
+                    >
+                </div>
+
+                <!-- Câu 7 -->
+                <div class="space-y-2">
+                    <label for="q-first-meet" class="block text-sm sm:text-base font-bold text-slate-800">
+                        7. Ấn tượng đầu tiên ở buổi gặp ngày 19/12/2025 là gì? <span class="text-xs font-medium text-slate-400">(Không bắt buộc)</span>
+                    </label>
+                    <textarea
+                        id="q-first-meet"
+                        name="an_tuong_lan_dau"
+                        rows="2"
+                        placeholder="Cảm nhận đầu tiên lúc gặp mặt hôm đó..."
+                        class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition resize-none"
+                    ></textarea>
+                </div>
+
+                <!-- Câu 8 -->
+                <div class="space-y-2">
+                    <label for="q-note" class="block text-sm sm:text-base font-bold text-slate-800">
+                        8. Một lời nhắn riêng anh muốn gửi gắm <span class="text-xs font-medium text-slate-400">(Không bắt buộc)</span>
+                    </label>
+                    <textarea
+                        id="q-note"
+                        name="loi_nhan_rieng"
+                        rows="3"
+                        placeholder="Viết vài dòng nhắn nhủ nếu anh muốn..."
+                        class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/15 transition resize-none"
+                    ></textarea>
+                </div>
+
+                <!-- Nút gửi -->
+                <div class="pt-2">
+                    <button
+                        id="submit-btn"
+                        type="submit"
+                        class="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 active:scale-[0.99] text-white font-bold text-base py-3.5 px-6 shadow-lg shadow-indigo-600/30 transition disabled:opacity-60 disabled:cursor-not-allowed"
+                    >
+                        <span id="submit-btn-text">Gửi Câu Trả Lời</span>
+                        <span id="submit-spinner" class="hidden w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin"></span>
+                    </button>
+                    <p class="mt-3 text-center text-xs text-slate-400">
+                        🔒 Dữ liệu được gửi trực tiếp & ẩn ngay sau khi hoàn tất.
+                    </p>
+                </div>
+            </form>
+        </section>
+
+        <!-- Màn hình hoàn tất (không hiển thị lại bất kỳ đáp án nào để giữ bí mật tuyệt đối) -->
+        <section id="success-card" class="hidden bg-white/95 text-slate-800 rounded-3xl shadow-2xl shadow-black/40 border border-white/20 p-8 sm:p-10 text-center space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl shadow-inner">
+                ✓
+            </div>
+            <h2 class="text-2xl font-extrabold text-slate-900">
+                Đã ghi nhận thành công!
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 max-w-md mx-auto leading-relaxed">
+                Cảm ơn anh đã dành thời gian hoàn thành phiếu khảo sát. Nội dung đã được lưu bảo mật và xóa khỏi màn hình này. Bạn có thể đóng trang ngay bây giờ.
+            </p>
+        </section>
+
+    </main>
+
+    <script>
+        /* ============================================================================
+           CẤU HÌNH FORMSPREE GỬI THẲNG VỀ MAIL CỦA BẠN
+           - Đang dùng sẵn link Formspree bạn đã tạo. Nếu muốn tách riêng hộp thư,
+             chỉ cần thay đường dẫn FORMSPREE_ENDPOINT bên dưới.
+           ============================================================================ */
+        const FORMSPREE_ENDPOINT = "https://formspree.io/f/xzerrqzb";
+
+        const form = document.getElementById("secret-survey-form");
+        const surveyCard = document.getElementById("survey-card");
+        const successCard = document.getElementById("success-card");
+        const errorBox = document.getElementById("form-error-box");
+        const submitBtn = document.getElementById("submit-btn");
+        const submitBtnText = document.getElementById("submit-btn-text");
+        const submitSpinner = document.getElementById("submit-spinner");
+
+        // Hàm hiển thị thông báo lỗi ngay trong form
+        function showError(message) {
+            errorBox.textContent = message;
+            errorBox.classList.remove("hidden");
+            errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        function hideError() {
+            errorBox.classList.add("hidden");
+            errorBox.textContent = "";
+        }
+
+        // Bắt sự kiện gửi biểu mẫu
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            hideError();
+
+            // Lấy dữ liệu và kiểm tra 5 câu bắt buộc
+            const payload = {
+                chu_de: "🔒 Kết quả khảo sát bí mật - Ngọc Phú",
+                mau_yeu_thich: document.getElementById("q-color").value.trim(),
+                mon_an_ghet_nhat: document.getElementById("q-food").value.trim(),
+                chuyen_noi_mai_khong_het: document.getElementById("q-topic").value.trim(),
+                dieu_ghet_nhat: document.getElementById("q-hate").value.trim(),
+                dieu_so_nhat: document.getElementById("q-fear").value.trim(),
+                so_thich_dac_diem: document.getElementById("q-traits").value.trim() || "(Bỏ trống)",
+                an_tuong_lan_dau_19_12: document.getElementById("q-first-meet").value.trim() || "(Bỏ trống)",
+                loi_nhan_rieng: document.getElementById("q-note").value.trim() || "(Bỏ trống)",
+                thoi_gian_gui: new Date().toLocaleString("vi-VN")
+            };
+
+            if (
+                !payload.mau_yeu_thich ||
+                !payload.mon_an_ghet_nhat ||
+                !payload.chuyen_noi_mai_khong_het ||
+                !payload.dieu_ghet_nhat ||
+                !payload.dieu_so_nhat
+            ) {
+                showError("Vui lòng điền đầy đủ 5 câu hỏi bắt buộc (có dấu *) trước khi gửi nhé!");
+                return;
+            }
+
+            // Khóa nút & hiện trạng thái đang gửi
+            submitBtn.disabled = true;
+            submitBtnText.textContent = "Đang gửi bảo mật...";
+            submitSpinner.classList.remove("hidden");
+
+            try {
+                const response = await fetch(FORMSPREE_ENDPOINT, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error("Formspree từ chối yêu cầu");
+                }
+
+                // Xóa sạch toàn bộ dữ liệu trên form và ẩn đi để Phương Anh không xem lại được
+                form.reset();
+                surveyCard.classList.add("hidden");
+                successCard.classList.remove("hidden");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            } catch (err) {
+                showError("Không gửi được kết quả lúc này (kiểm tra kết nối mạng hoặc tắt chặn quảng cáo rồi thử lại nhé).");
+                submitBtn.disabled = false;
+                submitBtnText.textContent = "Gửi Câu Trả Lời";
+                submitSpinner.classList.add("hidden");
+            }
+        });
+    </script>
+</body>
+</html>
